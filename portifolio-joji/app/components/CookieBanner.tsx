@@ -40,12 +40,25 @@ function getServerSnapshot(): ConsentState {
   return "ssr";
 }
 
+declare global {
+  interface Window {
+    dataLayer?: unknown[];
+  }
+}
+
 function saveConsent(choice: "accepted" | "essential") {
   cachedConsent = choice;
   try {
     window.localStorage.setItem(COOKIE_KEY, choice);
   } catch {
     // Ignore storage access errors
+  }
+  if (typeof window !== "undefined") {
+    window.dataLayer = window.dataLayer || [];
+    window.dataLayer.push({
+      event: "cookie_consent_update",
+      cookie_consent: choice,
+    });
   }
   listeners.forEach((listener) => listener());
 }

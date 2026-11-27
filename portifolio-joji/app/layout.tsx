@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Script from "next/script";
 import { Unbounded, Space_Grotesk, Italianno } from "next/font/google";
 import "./globals.css";
 import Navbar from "./components/Navbar";
@@ -25,6 +26,7 @@ const italianno = Italianno({
 });
 
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://jojiariki.com";
+const gtmId = process.env.NEXT_PUBLIC_GTM_ID || "GTM-WHW4WZC4";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
@@ -181,6 +183,29 @@ export default function RootLayout({
       className={`${unbounded.variable} ${spaceGrotesk.variable} ${italianno.variable}`}
     >
       <body>
+        {gtmId ? (
+          <>
+            <noscript>
+              <iframe
+                src={`https://www.googletagmanager.com/ns.html?id=${encodeURIComponent(gtmId)}`}
+                height="0"
+                width="0"
+                style={{ display: "none", visibility: "hidden" }}
+              />
+            </noscript>
+            <Script id="gtm-init" strategy="afterInteractive">
+              {`window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+dataLayer.push({'gtm.start': new Date().getTime(), event: 'gtm.js'});`}
+            </Script>
+            <Script
+              id="gtm-script"
+              src={`https://www.googletagmanager.com/gtm.js?id=${encodeURIComponent(gtmId)}`}
+              strategy="afterInteractive"
+            />
+          </>
+        ) : null}
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
