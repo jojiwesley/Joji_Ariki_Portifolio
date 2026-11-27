@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" fill="none">
+  <rect width="32" height="32" rx="7" fill="#050505" />
+  <rect x="0.75" y="0.75" width="30.5" height="30.5" rx="6.25" stroke="#1a1a1a" stroke-width="1.5" />
+  <path
+    d="M10.1 9H13.1V18.3C13.1 21.3 11.4 23 8.5 23C6.6 23 5.2 22.2 4.5 20.8L6.8 19.3C7.2 20 7.7 20.4 8.4 20.4C9.5 20.4 10.1 19.7 10.1 18.2V9Z"
+    fill="#f5f5f5"
+  />
+  <circle cx="15.3" cy="21.4" r="1.65" fill="#cef441" />
+  <path
+    fill-rule="evenodd"
+    clip-rule="evenodd"
+    d="M21.1 9H23.9L28 22.8H24.9L24.1 19.8H20.9L20.1 22.8H17L21.1 9ZM21.5 17.3H23.5L22.5 13.1L21.5 17.3Z"
+    fill="#cef441"
+  />
+</svg>

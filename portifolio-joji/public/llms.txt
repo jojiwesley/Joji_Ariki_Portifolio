@@ -1,0 +1,28 @@
+# Joji Ariki (J.A) — Full-Stack Developer (.NET · React · Next.js · TypeScript)
+
+> Portfólio oficial de Joji Ariki, Desenvolvedor Full-Stack com mais de 5 anos de experiência na construção de aplicações web escaláveis, APIs RESTful, arquitetura front-end e engenharia assistida por IA.
+
+## Resumo Profissional
+- **Nome:** Joji Ariki (monograma `J.A`)
+- **Cargo:** Full-Stack Developer (.NET / C# · React · Next.js · TypeScript · Node.js)
+- **Localização:** Ribeirão Preto, SP — Brasil
+- **Disponibilidade:** Trabalho remoto global, projetos freelance, posições full-time e realocação para a Espanha (elegível ao Visto de Profissional Altamente Qualificado — PAC)
+- **Idiomas:** Português (Nativo), Inglês (Intermediário B1), Espanhol (Intermediário B1)
+
+## Experiência & Formação
+- **Nova Singular (Mar 2021 – Presente, Ribeirão Preto):** Desenvolvedor Full-Stack atuando na entrega ponta a ponta de mais de 6 plataformas web em produção para clientes corporativos e multinacionais.
+- **Formação Acadêmica:** Bacharelado em Ciências da Computação — Universidade Anhanguera (2017–2021).
+
+## Stack Tecnológica
+- **Front-End:** React, Next.js (App Router, SSR, SPA), TypeScript, JavaScript (ES6+), Remix, Astro, Blazor, HTML5, CSS3, SASS, Tailwind CSS, Bootstrap, Design Systems, GSAP, Lenis, Figma.
+- **Back-End & Dados:** C#, .NET, ASP.NET MVC, Node.js, APIs RESTful, Entity Framework Core, Dapper, Prisma, PostgreSQL, SQL Server, autenticação JWT.
+- **Qualidade, Cloud & DevOps:** Jest, Vitest, xUnit, Playwright, Cypress, Docker, CI/CD, Azure, AWS, Git, GitHub, Clean Code, Core Web Vitals, SEO Técnico, Acessibilidade Web.
+- **Engenharia com IA:** Agentes de IA, Engenharia de Prompts e fluxos agênticos com Claude, Gemini e Codex.
+
+## Contatos e Links Oficiais
+- **E-mail:** joji.contato@hotmail.com
+- **Telefone / WhatsApp:** +55 16 98834-7995 (https://wa.me/5516988347995)
+- **LinkedIn:** https://www.linkedin.com/in/joji-ariki
+- **GitHub:** https://github.com/jojiwesley
+- **Currículo (EN):** /resume.pdf
+- **Currículos por idioma:** /resume-pt.pdf, /resume-en.pdf, /resume-es.pdf
