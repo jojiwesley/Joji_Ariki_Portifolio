@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { createPortal } from "react-dom";
 import { useLanguage } from "../context/LanguageContext";
 
 interface HiringModalProps {
@@ -33,7 +34,7 @@ export default function HiringModal({ open, onClose }: HiringModalProps) {
     };
   }, [open, onClose]);
 
-  if (!open) return null;
+  if (!open || typeof document === "undefined") return null;
 
   async function handleCopyEmail() {
     try {
@@ -45,7 +46,7 @@ export default function HiringModal({ open, onClose }: HiringModalProps) {
     }
   }
 
-  return (
+  return createPortal(
     <div
       role="dialog"
       aria-modal="true"
@@ -65,6 +66,7 @@ export default function HiringModal({ open, onClose }: HiringModalProps) {
       }}
     >
       <div
+        className="hiring-modal-card"
         onClick={(e) => e.stopPropagation()}
         style={{
           width: "100%",
@@ -165,6 +167,7 @@ export default function HiringModal({ open, onClose }: HiringModalProps) {
 
         {/* Summary grid */}
         <div
+          className="hiring-summary-grid"
           style={{
             display: "grid",
             gridTemplateColumns: "repeat(2, minmax(0, 1fr))",
@@ -422,6 +425,18 @@ export default function HiringModal({ open, onClose }: HiringModalProps) {
           </div>
         </div>
       </div>
-    </div>
+
+      <style>{`
+        @media (max-width: 480px) {
+          .hiring-modal-card {
+            padding: 1.25rem !important;
+          }
+          .hiring-summary-grid {
+            grid-template-columns: 1fr !important;
+          }
+        }
+      `}</style>
+    </div>,
+    document.body,
   );
 }

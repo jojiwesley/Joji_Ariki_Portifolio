@@ -43,6 +43,14 @@ export default function Navbar() {
 
       const el = document.getElementById(id);
       if (el) {
+        if (id === "about") {
+          const aboutScroll = document.querySelector<HTMLElement>(
+            '[data-about-scroll="true"]',
+          );
+          if (aboutScroll) {
+            aboutScroll.scrollTop = 0;
+          }
+        }
         const anchorEl = el.parentElement?.classList.contains("pin-spacer")
           ? el.parentElement
           : el;

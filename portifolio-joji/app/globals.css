@@ -117,3 +117,8 @@ video {
   opacity: 0 !important;
   pointer-events: none !important;
 }
+
+/* Hide inactive portrait layers initially without React inline opacity conflicts */
+.hero-portrait-layer:not([data-portrait-idx="0"]) {
+  opacity: 0;
+}

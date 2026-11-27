@@ -55,9 +55,9 @@ export default function AboutSection({ embedded = false }: { embedded?: boolean 
       id={embedded ? undefined : "about"}
       ref={containerRef}
       style={{
-        padding: embedded ? "5.5rem clamp(1.5rem, 5vw, 4rem) 2.5rem" : "8rem 2rem",
+        padding: embedded ? "6rem clamp(1.5rem, 5vw, 4rem) 3rem" : "8rem 2rem",
         maxWidth: "1200px",
-        margin: "0 auto",
+        margin: embedded ? "auto" : "0 auto",
         width: "100%",
       }}
     >

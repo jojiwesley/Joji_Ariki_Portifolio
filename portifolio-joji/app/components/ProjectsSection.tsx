@@ -551,12 +551,13 @@ export default function ProjectsSection() {
           </>
         ) : (
           <div
+            data-about-scroll="true"
             style={{
               flex: "0 0 100%",
               width: "100%",
               height: "100vh",
               display: "flex",
-              alignItems: "center",
+              alignItems: "flex-start",
               justifyContent: "center",
               overflowY: "auto",
               background: "var(--bg)",

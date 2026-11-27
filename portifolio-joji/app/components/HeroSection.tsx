@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { useCallback, useRef, useState } from "react";
 import Image from "next/image";
 import gsap from "gsap";
 import { useGSAP } from "@gsap/react";
@@ -57,6 +57,7 @@ const socialLinks = [
 export default function HeroSection() {
   const { t } = useLanguage();
   const [hiringOpen, setHiringOpen] = useState(false);
+  const handleCloseHiring = useCallback(() => setHiringOpen(false), []);
   const containerRef = useRef<HTMLElement>(null);
   const stageRef = useRef<HTMLDivElement>(null);
   const layerRefs = useRef<(HTMLDivElement | null)[]>([]);
@@ -86,7 +87,7 @@ export default function HeroSection() {
         .from(".hero-desc", { opacity: 0, y: 24, duration: 0.65 }, "-=0.5")
         .from(
           ".hero-cta",
-          { opacity: 0, y: 18, stagger: 0.1, duration: 0.55 },
+          { opacity: 0, y: 18, stagger: 0.1, duration: 0.55, clearProps: "transform" },
           "-=0.4",
         )
         .from(
@@ -635,11 +636,11 @@ export default function HeroSection() {
               ref={(el) => {
                 layerRefs.current[idx] = el;
               }}
+              data-portrait-idx={idx}
               className="hero-portrait-layer"
               style={{
                 position: "absolute",
                 inset: 0,
-                opacity: idx === 0 ? 1 : 0,
                 willChange: "opacity, transform",
               }}
             >
@@ -705,7 +706,7 @@ export default function HeroSection() {
       </div>
     </section>
 
-    <HiringModal open={hiringOpen} onClose={() => setHiringOpen(false)} />
+    <HiringModal open={hiringOpen} onClose={handleCloseHiring} />
     </>
   );
 }
