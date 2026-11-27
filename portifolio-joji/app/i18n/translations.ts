@@ -169,7 +169,7 @@ export const translations: Record<Locale, Translations> = {
       selectLanguage: "Selecionar idioma",
     },
     hero: {
-      badge: "Ribeirão Preto, SP · Disponível",
+      badge: "Disponível para Projetos & Vagas",
       rolePrefix: "Desenvolvedor Full-Stack ",
       roleItalic: ".NET & React",
       roleSuffix: " · Next.js · TypeScript",
@@ -183,9 +183,9 @@ export const translations: Record<Locale, Translations> = {
       headingPrefix: "Engenharia com foco em ",
       headingItalic: "produto",
       paragraph1:
-        "Atuo há mais de 5 anos como Desenvolvedor Full-Stack na Nova Singular (Ribeirão Preto), onde participei da entrega de mais de 6 plataformas web em produção para clientes corporativos e multinacionais — conectando .NET (C#, ASP.NET MVC, Blazor), Node.js e bancos SQL (PostgreSQL / SQL Server) a interfaces modernas em React, Next.js e TypeScript.",
+        "Desenvolvedor Full-Stack com mais de 5 anos de experiência na construção e evolução de plataformas web em produção para empresas e multinacionais. Transformo requisitos complexos de negócio em produtos digitais rápidos, seguros e escaláveis — conectando back-ends robustos em .NET (C#, ASP.NET MVC, Blazor), Node.js e bancos SQL (PostgreSQL e SQL Server) a interfaces modernas em React, Next.js e TypeScript.",
       paragraph2:
-        "Sou bacharel em Ciências da Computação (Universidade Anhanguera, 2017–2021) e utilizo Agentes de IA e Engenharia de Prompts (Claude, Gemini e Codex), testes automatizados, Docker e cloud (Azure e AWS) para entregar software limpo, performático e bem arquitetado. Baseado em Ribeirão Preto, SP, disponível para atuação remota ou realocação para a Espanha (Visto PAC).",
+        "Formado em Ciências da Computação, combino arquitetura limpa, testes automatizados, Docker, cloud (Azure e AWS) e fluxos com Agentes de IA (Claude, Gemini e Codex) para acelerar entregas sem abrir mão da qualidade. Disponível para projetos sob demanda, consultoria técnica e posições full-time remotas.",
       stats: {
         experience: "Anos de Experiência",
         projects: "Plataformas em Produção",
@@ -227,7 +227,7 @@ export const translations: Record<Locale, Translations> = {
         headingLine2Prefix: "em ",
         headingItalic: "mente?",
         description:
-          "Disponível para projetos freelance, vagas full-time remotas e oportunidades com realocação para a Espanha. Envie uma mensagem e vamos conversar.",
+          "Disponível para projetos sob demanda, consultoria técnica e posições full-time remotas. Envie uma mensagem e vamos conversar.",
         sendMessage: "Enviar Mensagem",
         copyright: "© 2026 Joji Ariki — Todos os direitos reservados",
         builtWith: "Feito com Next.js & GSAP",
@@ -267,7 +267,7 @@ export const translations: Record<Locale, Translations> = {
       headingLine1: "Vamos trabalhar",
       headingItalic: "juntos",
       description:
-        "Disponível para projetos freelance, posições full-time remotas e realocação para a Espanha. Me mande uma mensagem direta ou preencha o formulário.",
+        "Disponível para projetos sob demanda, consultoria técnica e posições full-time remotas. Me mande uma mensagem direta ou preencha o formulário.",
       location: "Ribeirão Preto, SP — Brasil",
       sentTitle: "Mensagem enviada!",
       sentSubtitle:
@@ -355,7 +355,7 @@ export const translations: Record<Locale, Translations> = {
       selectLanguage: "Select language",
     },
     hero: {
-      badge: "Ribeirão Preto, Brazil · Available",
+      badge: "Available for Projects & Roles",
       rolePrefix: "Full-Stack Developer ",
       roleItalic: ".NET & React",
       roleSuffix: " · Next.js · TypeScript",
@@ -369,9 +369,9 @@ export const translations: Record<Locale, Translations> = {
       headingPrefix: "Engineering focused on ",
       headingItalic: "product",
       paragraph1:
-        "I've worked for over 5 years as a Full-Stack Developer at Nova Singular (Ribeirão Preto, Brazil), delivering 6+ production web platforms for corporate and multinational clients — bridging .NET (C#, ASP.NET MVC, Blazor), Node.js, and relational SQL databases (PostgreSQL / SQL Server) with modern React, Next.js, and TypeScript front-ends.",
+        "Full-Stack Developer with 5+ years of experience building and scaling production web platforms for corporate and multinational clients. I turn complex business requirements into fast, reliable, scalable digital products — connecting robust .NET (C#, ASP.NET MVC, Blazor), Node.js, and SQL (PostgreSQL / SQL Server) back-ends with modern React, Next.js, and TypeScript interfaces.",
       paragraph2:
-        "I hold a Bachelor's degree in Computer Science (Anhanguera University, 2017–2021) and leverage AI Agents and Prompt Engineering (Claude, Gemini, Codex), automated testing, Docker, and cloud deployment (Azure & AWS) to ship clean, accessible, high-performance software. Based in Ribeirão Preto, SP — open to remote work and relocation to Spain (PAC Visa eligible).",
+        "With a Bachelor's degree in Computer Science, I combine clean architecture, automated testing, Docker, cloud infrastructure (Azure & AWS), and AI-assisted workflows (Claude, Gemini, Codex) to deliver high-impact software with speed and precision. Available for freelance contracts, technical consulting, and remote full-time roles.",
       stats: {
         experience: "Years Experience",
         projects: "Production Platforms",
@@ -413,7 +413,7 @@ export const translations: Record<Locale, Translations> = {
         headingLine2Prefix: "in ",
         headingItalic: "mind?",
         description:
-          "Available for freelance projects, remote full-time roles, and relocation opportunities to Spain. Drop me a message and let's build something great.",
+          "Available for freelance contracts, technical consulting, and remote full-time roles. Drop me a message and let's build something great.",
         sendMessage: "Send a Message",
         copyright: "© 2026 Joji Ariki — All rights reserved",
         builtWith: "Built with Next.js & GSAP",
@@ -453,7 +453,7 @@ export const translations: Record<Locale, Translations> = {
       headingLine1: "Let's work",
       headingItalic: "together",
       description:
-        "Available for freelance projects, remote full-time roles, and relocation to Spain. Reach out directly or send a message using the form.",
+        "Available for freelance contracts, technical consulting, and remote full-time roles. Reach out directly or send a message using the form.",
       location: "Ribeirão Preto, SP — Brazil",
       sentTitle: "Message sent!",
       sentSubtitle:
@@ -541,7 +541,7 @@ export const translations: Record<Locale, Translations> = {
       selectLanguage: "Seleccionar idioma",
     },
     hero: {
-      badge: "Ribeirão Preto, Brasil · Disponible",
+      badge: "Disponible para Proyectos y Puestos",
       rolePrefix: "Desarrollador Full-Stack ",
       roleItalic: ".NET & React",
       roleSuffix: " · Next.js · TypeScript",
@@ -555,9 +555,9 @@ export const translations: Record<Locale, Translations> = {
       headingPrefix: "Ingeniería enfocada en ",
       headingItalic: "producto",
       paragraph1:
-        "Trabajo desde hace más de 5 años como Desarrollador Full-Stack en Nova Singular (Ribeirão Preto, Brasil), participando en la entrega de más de 6 plataformas web en producción para clientes corporativos y multinacionales — conectando .NET (C#, ASP.NET MVC, Blazor), Node.js y bases SQL (PostgreSQL / SQL Server) con interfaces modernas en React, Next.js y TypeScript.",
+        "Desarrollador Full-Stack con más de 5 años de experiencia creando y escalando plataformas web en producción para empresas y multinacionales. Transformo requisitos complejos de negocio en productos digitales rápidos, seguros y escalables — conectando back-ends sólidos en .NET (C#, ASP.NET MVC, Blazor), Node.js y bases SQL (PostgreSQL y SQL Server) con interfaces modernas en React, Next.js y TypeScript.",
       paragraph2:
-        "Soy graduado en Ciencias de la Computación (Universidad Anhanguera, 2017–2021) y aplico Agentes de IA e Ingeniería de Prompts (Claude, Gemini y Codex), pruebas automatizadas, Docker y cloud (Azure y AWS) para entregar software limpio y de alto rendimiento. Basado en Ribeirão Preto, SP — disponible para trabajo remoto o reubicación a España (elegible para Visado PAC).",
+        "Graduado en Ciencias de la Computación, combino arquitectura limpia, pruebas automatizadas, Docker, cloud (Azure y AWS) y flujos con Agentes de IA (Claude, Gemini y Codex) para acelerar entregas sin comprometer la calidad. Disponible para proyectos a medida, consultoría técnica y puestos full-time en remoto.",
       stats: {
         experience: "Años de Experiencia",
         projects: "Plataformas en Producción",
@@ -599,7 +599,7 @@ export const translations: Record<Locale, Translations> = {
         headingLine2Prefix: "en ",
         headingItalic: "mente?",
         description:
-          "Disponible para proyectos freelance, puestos full-time en remoto y oportunidades con reubicación a España. Envíame un mensaje y conversemos.",
+          "Disponible para proyectos a medida, consultoría técnica y puestos full-time en remoto. Envíame un mensaje y conversemos.",
         sendMessage: "Enviar Mensaje",
         copyright: "© 2026 Joji Ariki — Todos los derechos reservados",
         builtWith: "Hecho con Next.js & GSAP",
@@ -639,7 +639,7 @@ export const translations: Record<Locale, Translations> = {
       headingLine1: "Trabajemos",
       headingItalic: "juntos",
       description:
-        "Disponible para proyectos freelance, puestos full-time en remoto y reubicación a España. Contáctame directamente o envíame un mensaje con el formulario.",
+        "Disponible para proyectos a medida, consultoría técnica y puestos full-time en remoto. Contáctame directamente o envíame un mensaje con el formulario.",
       location: "Ribeirão Preto, SP — Brasil",
       sentTitle: "¡Mensaje enviado!",
       sentSubtitle:
