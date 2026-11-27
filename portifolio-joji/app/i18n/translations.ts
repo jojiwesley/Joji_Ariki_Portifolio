@@ -55,8 +55,30 @@ export interface Translations {
     roleItalic: string;
     roleSuffix: string;
     description: string;
+    hireMe: string;
     viewWork: string;
     contactMe: string;
+  };
+  hiringModal: {
+    eyebrow: string;
+    title: string;
+    subtitle: string;
+    closeLabel: string;
+    experienceLabel: string;
+    experienceValue: string;
+    languagesLabel: string;
+    languagesValue: string;
+    modelLabel: string;
+    modelValue: string;
+    educationLabel: string;
+    educationValue: string;
+    contactLabel: string;
+    copyEmail: string;
+    copiedEmail: string;
+    resumeTitle: string;
+    resumeSubtitle: string;
+    viewResume: string;
+    downloadResume: string;
   };
   about: {
     eyebrow: string;
@@ -118,6 +140,11 @@ export interface Translations {
     privacyLink: string;
     consentPrefix: string;
     consentSuffix: string;
+    recaptchaNoticePrefix: string;
+    recaptchaPrivacy: string;
+    recaptchaAnd: string;
+    recaptchaTerms: string;
+    recaptchaNoticeSuffix: string;
     form: {
       nameLabel: string;
       namePlaceholder: string;
@@ -175,17 +202,40 @@ export const translations: Record<Locale, Translations> = {
       roleSuffix: " · Next.js · TypeScript",
       description:
         "Mais de 5 anos projetando e entregando aplicações web modernas e escaláveis para empresas e multinacionais — unindo .NET / C#, React / Next.js e engenharia assistida por IA.",
+      hireMe: "Contratação",
       viewWork: "Ver Projetos",
       contactMe: "Falar Comigo",
+    },
+    hiringModal: {
+      eyebrow: "Contratação",
+      title: "Joji Ariki",
+      subtitle: "Full-Stack Developer · Disponível para vagas & projetos",
+      closeLabel: "Fechar janela",
+      experienceLabel: "Experiência",
+      experienceValue: "+5 anos em produção",
+      languagesLabel: "Idiomas",
+      languagesValue: "Português · Inglês · Espanhol",
+      modelLabel: "Formato",
+      modelValue: "Remoto · Full-time / Projetos",
+      educationLabel: "Formação",
+      educationValue: "Ciências da Computação",
+      contactLabel: "Contato direto",
+      copyEmail: "Copiar",
+      copiedEmail: "Copiado!",
+      resumeTitle: "Currículo Atualizado (PDF)",
+      resumeSubtitle:
+        "Versão mais recente em inglês com experiência, projetos e stack completa.",
+      viewResume: "Visualizar Currículo",
+      downloadResume: "Baixar PDF",
     },
     about: {
       eyebrow: "Sobre Mim",
       headingPrefix: "Engenharia com foco em ",
       headingItalic: "produto",
       paragraph1:
-        "Desenvolvedor Full-Stack com mais de 5 anos de experiência na construção e evolução de plataformas web em produção para empresas e multinacionais. Transformo requisitos complexos de negócio em produtos digitais rápidos, seguros e escaláveis — conectando back-ends robustos em .NET (C#, ASP.NET MVC, Blazor), Node.js e bancos SQL (PostgreSQL e SQL Server) a interfaces modernas em React, Next.js e TypeScript.",
+        "Sou um desenvolvedor apaixonado por transformar ideias em produtos digitais que realmente fazem sentido para quem usa. Ao longo dos últimos 5 anos, aprendi que bom software não é só código funcionando — é clareza, cuidado nos detalhes e a capacidade de ouvir o negócio para resolver o problema certo.",
       paragraph2:
-        "Formado em Ciências da Computação, combino arquitetura limpa, testes automatizados, Docker, cloud (Azure e AWS) e fluxos com Agentes de IA (Claude, Gemini e Codex) para acelerar entregas sem abrir mão da qualidade. Disponível para projetos sob demanda, consultoria técnica e posições full-time remotas.",
+        "Formado em Ciências da Computação, transito com naturalidade entre o design da interface e a lógica por trás do sistema, sempre buscando simplicidade, performance e autonomia. Uso inteligência artificial no dia a dia para criar e iterar mais rápido, sem abrir mão do acabamento — seja integrando um time de produto ou conduzindo um projeto do zero com clientes.",
       stats: {
         experience: "Anos de Experiência",
         projects: "Plataformas em Produção",
@@ -282,6 +332,11 @@ export const translations: Record<Locale, Translations> = {
       privacyLink: "Política de Privacidade",
       consentPrefix: "Li e concordo com a ",
       consentSuffix: " e autorizo o uso dos meus dados para retorno do contato.",
+      recaptchaNoticePrefix: "Este site é protegido pelo reCAPTCHA e aplicam-se a ",
+      recaptchaPrivacy: "Política de Privacidade",
+      recaptchaAnd: " e os ",
+      recaptchaTerms: "Termos de Serviço",
+      recaptchaNoticeSuffix: " do Google.",
       form: {
         nameLabel: "Nome",
         namePlaceholder: "Seu nome",
@@ -361,17 +416,40 @@ export const translations: Record<Locale, Translations> = {
       roleSuffix: " · Next.js · TypeScript",
       description:
         "5+ years designing and shipping modern, scalable web applications for corporate and multinational clients — combining .NET / C#, React / Next.js, and AI-assisted engineering.",
+      hireMe: "Hire Me",
       viewWork: "View Work",
       contactMe: "Contact Me",
+    },
+    hiringModal: {
+      eyebrow: "Hiring",
+      title: "Joji Ariki",
+      subtitle: "Full-Stack Developer · Available for roles & contracts",
+      closeLabel: "Close modal",
+      experienceLabel: "Experience",
+      experienceValue: "5+ years in production",
+      languagesLabel: "Languages",
+      languagesValue: "Portuguese · English · Spanish",
+      modelLabel: "Engagement",
+      modelValue: "Remote · Full-time / Contracts",
+      educationLabel: "Education",
+      educationValue: "B.Sc. Computer Science",
+      contactLabel: "Direct contact",
+      copyEmail: "Copy",
+      copiedEmail: "Copied!",
+      resumeTitle: "Updated Resume (PDF)",
+      resumeSubtitle:
+        "Latest English CV with full career track, platforms, and technical stack.",
+      viewResume: "View Resume",
+      downloadResume: "Download PDF",
     },
     about: {
       eyebrow: "About Me",
       headingPrefix: "Engineering focused on ",
       headingItalic: "product",
       paragraph1:
-        "Full-Stack Developer with 5+ years of experience building and scaling production web platforms for corporate and multinational clients. I turn complex business requirements into fast, reliable, scalable digital products — connecting robust .NET (C#, ASP.NET MVC, Blazor), Node.js, and SQL (PostgreSQL / SQL Server) back-ends with modern React, Next.js, and TypeScript interfaces.",
+        "I'm a developer who genuinely enjoys turning ideas into digital products that feel right to the people using them. Over the past 5+ years, I've learned that great software isn't just working code — it's clarity, attention to detail, and listening closely to solve the right problem.",
       paragraph2:
-        "With a Bachelor's degree in Computer Science, I combine clean architecture, automated testing, Docker, cloud infrastructure (Azure & AWS), and AI-assisted workflows (Claude, Gemini, Codex) to deliver high-impact software with speed and precision. Available for freelance contracts, technical consulting, and remote full-time roles.",
+        "With a background in Computer Science, I move comfortably between thoughtful interfaces and the architecture behind them, always aiming for simplicity and reliability. I use AI every day to build and iterate faster without sacrificing craft — whether joining a product team or partnering directly with clients from idea to launch.",
       stats: {
         experience: "Years Experience",
         projects: "Production Platforms",
@@ -468,6 +546,11 @@ export const translations: Record<Locale, Translations> = {
       privacyLink: "Privacy Policy",
       consentPrefix: "I have read and agree to the ",
       consentSuffix: " and authorize the use of my data to reply to this inquiry.",
+      recaptchaNoticePrefix: "This site is protected by reCAPTCHA and the Google ",
+      recaptchaPrivacy: "Privacy Policy",
+      recaptchaAnd: " and ",
+      recaptchaTerms: "Terms of Service",
+      recaptchaNoticeSuffix: " apply.",
       form: {
         nameLabel: "Name",
         namePlaceholder: "Your name",
@@ -547,17 +630,40 @@ export const translations: Record<Locale, Translations> = {
       roleSuffix: " · Next.js · TypeScript",
       description:
         "Más de 5 años diseñando y construyendo aplicaciones web modernas y escalables para empresas y multinacionales — combinando .NET / C#, React / Next.js e ingeniería asistida por IA.",
+      hireMe: "Contratación",
       viewWork: "Ver Proyectos",
       contactMe: "Contáctame",
+    },
+    hiringModal: {
+      eyebrow: "Contratación",
+      title: "Joji Ariki",
+      subtitle: "Full-Stack Developer · Disponible para puestos y proyectos",
+      closeLabel: "Cerrar ventana",
+      experienceLabel: "Experiencia",
+      experienceValue: "+5 años en producción",
+      languagesLabel: "Idiomas",
+      languagesValue: "Portugués · Inglés · Español",
+      modelLabel: "Modalidad",
+      modelValue: "Remoto · Full-time / Proyectos",
+      educationLabel: "Formación",
+      educationValue: "Ciencias de la Computación",
+      contactLabel: "Contacto directo",
+      copyEmail: "Copiar",
+      copiedEmail: "¡Copiado!",
+      resumeTitle: "Currículum Actualizado (PDF)",
+      resumeSubtitle:
+        "Versión más reciente en inglés con trayectoria, plataformas y stack técnico.",
+      viewResume: "Ver Currículum",
+      downloadResume: "Descargar PDF",
     },
     about: {
       eyebrow: "Sobre Mí",
       headingPrefix: "Ingeniería enfocada en ",
       headingItalic: "producto",
       paragraph1:
-        "Desarrollador Full-Stack con más de 5 años de experiencia creando y escalando plataformas web en producción para empresas y multinacionales. Transformo requisitos complejos de negocio en productos digitales rápidos, seguros y escalables — conectando back-ends sólidos en .NET (C#, ASP.NET MVC, Blazor), Node.js y bases SQL (PostgreSQL y SQL Server) con interfaces modernas en React, Next.js y TypeScript.",
+        "Soy un desarrollador apasionado por transformar ideas en productos digitales que realmente tengan sentido para quien los usa. A lo largo de más de 5 años, aprendí que un buen software no es solo código que funciona — es claridad, cuidado en los detalles y saber escuchar para resolver el problema correcto.",
       paragraph2:
-        "Graduado en Ciencias de la Computación, combino arquitectura limpia, pruebas automatizadas, Docker, cloud (Azure y AWS) y flujos con Agentes de IA (Claude, Gemini y Codex) para acelerar entregas sin comprometer la calidad. Disponible para proyectos a medida, consultoría técnica y puestos full-time en remoto.",
+        "Graduado en Ciencias de la Computación, me muevo con naturalidad entre el diseño de la interfaz y la lógica detrás del sistema, buscando siempre simplicidad y buen rendimiento. Uso la inteligencia artificial en mi día a día para crear e iterar más rápido sin perder el nivel de detalle — ya sea integrándome a un equipo de producto o llevando un proyecto de principio a fin con clientes.",
       stats: {
         experience: "Años de Experiencia",
         projects: "Plataformas en Producción",
@@ -655,6 +761,11 @@ export const translations: Record<Locale, Translations> = {
       privacyLink: "Política de Privacidad",
       consentPrefix: "He leído y acepto la ",
       consentSuffix: " y autorizo el uso de mis datos para responder a esta consulta.",
+      recaptchaNoticePrefix: "Este sitio está protegido por reCAPTCHA y se aplican la ",
+      recaptchaPrivacy: "Política de Privacidad",
+      recaptchaAnd: " y los ",
+      recaptchaTerms: "Términos de Servicio",
+      recaptchaNoticeSuffix: " de Google.",
       form: {
         nameLabel: "Nombre",
         namePlaceholder: "Tu nombre",

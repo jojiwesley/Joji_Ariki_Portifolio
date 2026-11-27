@@ -1,11 +1,11 @@
 "use client";
 
-import { useRef } from "react";
+import { useRef, useState } from "react";
 import Image from "next/image";
 import gsap from "gsap";
 import { useGSAP } from "@gsap/react";
 import { useLanguage } from "../context/LanguageContext";
-import { SHOW_PROJECTS } from "../config/features";
+import HiringModal from "./HiringModal";
 
 gsap.registerPlugin(useGSAP);
 
@@ -56,6 +56,7 @@ const socialLinks = [
 
 export default function HeroSection() {
   const { t } = useLanguage();
+  const [hiringOpen, setHiringOpen] = useState(false);
   const containerRef = useRef<HTMLElement>(null);
   const stageRef = useRef<HTMLDivElement>(null);
   const layerRefs = useRef<(HTMLDivElement | null)[]>([]);
@@ -395,9 +396,11 @@ export default function HeroSection() {
   );
 
   return (
+    <>
     <section
       id="home"
       ref={containerRef}
+      className="hero-section"
       style={{
         position: "relative",
         overflow: "hidden",
@@ -513,8 +516,9 @@ export default function HeroSection() {
           marginBottom: "3.5rem",
         }}
       >
-        <a
-          href={SHOW_PROJECTS ? "#projects" : "#about"}
+        <button
+          type="button"
+          onClick={() => setHiringOpen(true)}
           className="hero-cta"
           style={{
             fontFamily: "var(--font-body)",
@@ -524,7 +528,9 @@ export default function HeroSection() {
             backgroundColor: "var(--accent)",
             padding: "0.75rem 1.75rem",
             borderRadius: "4px",
+            border: "none",
             letterSpacing: "0.03em",
+            cursor: "pointer",
             transition: "background-color 0.2s, transform 0.2s",
             display: "inline-block",
           }}
@@ -537,8 +543,8 @@ export default function HeroSection() {
             (e.currentTarget as HTMLElement).style.transform = "translateY(0)";
           }}
         >
-          {t.hero.viewWork}
-        </a>
+          {t.hero.hireMe}
+        </button>
         <a
           href="#contact"
           className="hero-cta"
@@ -610,6 +616,7 @@ export default function HeroSection() {
       >
         <div
           ref={stageRef}
+          className="hero-portrait-stage"
           style={{
             position: "relative",
             height: "min(90vh, 820px, 48vw)",
@@ -697,5 +704,8 @@ export default function HeroSection() {
         </div>
       </div>
     </section>
+
+    <HiringModal open={hiringOpen} onClose={() => setHiringOpen(false)} />
+    </>
   );
 }

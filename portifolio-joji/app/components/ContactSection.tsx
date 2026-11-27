@@ -550,6 +550,37 @@ export default function ContactSection() {
               >
                 {status === "sending" ? t.contact.form.submitSending : t.contact.form.submitIdle}
               </button>
+
+              {recaptchaSiteKey && (
+                <p
+                  style={{
+                    fontFamily: "var(--font-body)",
+                    fontSize: "0.72rem",
+                    color: "var(--text-dim)",
+                    lineHeight: 1.5,
+                  }}
+                >
+                  {t.contact.recaptchaNoticePrefix}
+                  <a
+                    href="https://policies.google.com/privacy"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    style={{ textDecoration: "underline", textUnderlineOffset: "2px" }}
+                  >
+                    {t.contact.recaptchaPrivacy}
+                  </a>
+                  {t.contact.recaptchaAnd}
+                  <a
+                    href="https://policies.google.com/terms"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    style={{ textDecoration: "underline", textUnderlineOffset: "2px" }}
+                  >
+                    {t.contact.recaptchaTerms}
+                  </a>
+                  {t.contact.recaptchaNoticeSuffix}
+                </p>
+              )}
             </form>
           )}
         </div>
