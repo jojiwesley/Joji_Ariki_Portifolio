@@ -85,12 +85,29 @@ export const metadata: Metadata = {
       "5+ years delivering scalable web platforms with .NET, C#, React, Next.js, TypeScript, Cloud (Azure & AWS), and AI-powered engineering.",
     locale: "pt_BR",
     alternateLocale: ["en_US", "es_ES"],
+    images: [
+      {
+        url: "/images/logo-joji-og.png",
+        width: 800,
+        height: 800,
+        alt: "Joji Ariki — Full-Stack Developer",
+        type: "image/png",
+      },
+    ],
   },
   twitter: {
-    card: "summary_large_image",
+    card: "summary",
     title: "Joji Ariki (J.A) — Full-Stack Developer (.NET · React · Next.js · TypeScript)",
     description:
       "5+ years delivering scalable web platforms with .NET, C#, React, Next.js, TypeScript, Cloud (Azure & AWS), and AI-powered engineering.",
+    images: [
+      {
+        url: "/images/logo-joji-og.png",
+        width: 800,
+        height: 800,
+        alt: "Joji Ariki — Full-Stack Developer",
+      },
+    ],
   },
 };
 
@@ -103,7 +120,7 @@ const jsonLd = {
       name: "Joji Ariki",
       alternateName: "J.A",
       url: siteUrl,
-      image: `${siteUrl}/opengraph-image`,
+      image: `${siteUrl}/images/logo-joji-og.png`,
       email: "mailto:joji.contato@hotmail.com",
       telephone: "+55-16-98834-7995",
       jobTitle: "Full-Stack Developer",
