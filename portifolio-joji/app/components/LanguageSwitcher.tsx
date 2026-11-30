@@ -59,7 +59,7 @@ export default function LanguageSwitcher() {
           padding: "0.4rem 0.65rem",
           borderRadius: "4px",
           border: `1px solid ${open || hoveredBtn ? "var(--accent)" : "var(--bg-border)"}`,
-          backgroundColor: "rgba(13, 13, 13, 0.85)",
+          backgroundColor: "rgba(11, 17, 32, 0.85)",
           color: "var(--text)",
           fontFamily: "var(--font-body)",
           fontSize: "0.75rem",
@@ -115,7 +115,7 @@ export default function LanguageSwitcher() {
             top: "calc(100% + 0.5rem)",
             right: 0,
             minWidth: "156px",
-            backgroundColor: "#0d0d0d",
+            backgroundColor: "var(--bg-card)",
             border: "1px solid var(--bg-border)",
             borderRadius: "6px",
             padding: "0.35rem",
@@ -148,7 +148,7 @@ export default function LanguageSwitcher() {
                   border: "none",
                   borderRadius: "4px",
                   backgroundColor: isActive
-                    ? "rgba(206, 244, 65, 0.08)"
+                    ? "rgba(59, 130, 246, 0.16)"
                     : "transparent",
                   color: isActive ? "var(--accent)" : "var(--text-muted)",
                   fontFamily: "var(--font-body)",

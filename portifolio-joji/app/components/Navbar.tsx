@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import gsap from "gsap";
@@ -101,11 +102,11 @@ export default function Navbar() {
           right: 0,
           zIndex: 100,
           padding: "0 clamp(1.25rem, 4vw, 2rem)",
-          height: "72px",
+          height: "80px",
           display: "flex",
           alignItems: "center",
           justifyContent: "space-between",
-          backgroundColor: scrolled || menuOpen ? "rgba(5,5,5,0.92)" : "transparent",
+          backgroundColor: scrolled || menuOpen ? "rgba(5,8,17,0.92)" : "transparent",
           backdropFilter: scrolled || menuOpen ? "blur(12px)" : "none",
           borderBottom:
             scrolled || menuOpen
@@ -120,6 +121,9 @@ export default function Navbar() {
           href="/#home"
           onClick={(e) => handleNavClick(e, "/#home")}
           style={{
+            display: "inline-flex",
+            alignItems: "center",
+            gap: "0.6rem",
             fontFamily: "var(--font-display)",
             fontSize: "1.1rem",
             fontWeight: 700,
@@ -128,7 +132,15 @@ export default function Navbar() {
             textTransform: "uppercase",
           }}
         >
-          Joji<span style={{ color: "var(--accent)" }}>.</span>
+          <Image
+            src="/images/logo-joji.png"
+            alt="Joji Ariki"
+            width={203}
+            height={330}
+            priority
+            style={{ height: "50px", width: "auto", objectFit: "contain", marginLeft: "25px" }}
+          />
+
         </Link>
 
         {/* Desktop links + right actions */}
@@ -187,26 +199,15 @@ export default function Navbar() {
               href="/resume.pdf"
               target="_blank"
               rel="noopener noreferrer"
-              className="nav-resume-desktop"
+              className="nav-resume-desktop accent-gradient-btn"
               style={{
                 fontFamily: "var(--font-body)",
                 fontSize: "0.875rem",
                 fontWeight: 600,
-                color: "var(--bg)",
-                backgroundColor: "var(--accent)",
                 padding: "0.45rem 1.1rem",
                 borderRadius: "4px",
                 letterSpacing: "0.03em",
-                transition: "background-color 0.2s",
               }}
-              onMouseEnter={(e) =>
-                ((e.target as HTMLElement).style.backgroundColor =
-                  "var(--accent-light)")
-              }
-              onMouseLeave={(e) =>
-                ((e.target as HTMLElement).style.backgroundColor =
-                  "var(--accent)")
-              }
             >
               {t.nav.resume}
             </a>
@@ -287,7 +288,7 @@ export default function Navbar() {
               left: 0,
               right: 0,
               zIndex: 105,
-              backgroundColor: "rgba(5,5,5,0.97)",
+              backgroundColor: "rgba(5,8,17,0.97)",
               padding: "1.25rem 1.75rem 1.75rem",
               display: "flex",
               flexDirection: "column",
@@ -317,13 +318,12 @@ export default function Navbar() {
               target="_blank"
               rel="noopener noreferrer"
               onClick={() => setMenuOpen(false)}
+              className="accent-gradient-btn"
               style={{
                 marginTop: "0.5rem",
                 fontFamily: "var(--font-body)",
                 fontSize: "1rem",
                 fontWeight: 600,
-                color: "var(--bg)",
-                backgroundColor: "var(--accent)",
                 padding: "0.7rem 1.2rem",
                 borderRadius: "4px",
                 textAlign: "center",

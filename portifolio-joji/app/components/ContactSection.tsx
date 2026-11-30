@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import Image from "next/image";
 import Link from "next/link";
 import gsap from "gsap";
 import { useGSAP } from "@gsap/react";
@@ -198,11 +199,12 @@ export default function ContactSection() {
             {t.contact.headingLine1}
             <br />
             <span
+              className="accent-gradient-text"
               style={{
                 fontFamily: "var(--font-italic)",
-                fontSize: "1.1em",
-                color: "var(--accent)",
-                textTransform: "none",
+                fontStyle: "italic",
+                fontSize: "1em",
+                paddingRight: "0.08em",
                 letterSpacing: 0,
               }}
             >
@@ -526,19 +528,20 @@ export default function ContactSection() {
               <button
                 type="submit"
                 disabled={status === "sending"}
+                className={status === "sending" ? undefined : "accent-gradient-btn"}
                 style={{
                   fontFamily: "var(--font-body)",
                   fontSize: "0.9rem",
                   fontWeight: 600,
-                  color: "var(--bg)",
-                  backgroundColor: status === "sending" ? "var(--accent-dim)" : "var(--accent)",
+                  color: "#ffffff",
+                  backgroundColor: status === "sending" ? "var(--accent-dim)" : undefined,
                   padding: "0.9rem 2rem",
                   borderRadius: "4px",
                   border: "none",
                   letterSpacing: "0.03em",
                   cursor: status === "sending" ? "not-allowed" : "pointer",
                   alignSelf: "flex-start",
-                  transition: "background-color 0.2s, transform 0.2s",
+                  transition: "background-color 0.2s, transform 0.2s, filter 0.2s",
                 }}
                 onMouseEnter={(e) => {
                   if (status !== "sending")
@@ -600,13 +603,23 @@ export default function ContactSection() {
       >
         <span
           style={{
+            display: "inline-flex",
+            alignItems: "center",
+            gap: "0.65rem",
             fontFamily: "var(--font-body)",
             fontSize: "0.8rem",
             color: "var(--text-dim)",
             letterSpacing: "0.05em",
           }}
         >
-          {t.contact.copyright}
+          <Image
+            src="/images/logo-joji.png"
+            alt="Joji Ariki"
+            width={203}
+            height={330}
+            style={{ height: "18px", width: "auto", opacity: 0.85, objectFit: "contain" }}
+          />
+          <span>{t.contact.copyright}</span>
         </span>
 
         <div style={{ display: "flex", alignItems: "center", gap: "1.5rem", flexWrap: "wrap" }}>

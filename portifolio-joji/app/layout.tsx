@@ -1,27 +1,24 @@
 import type { Metadata } from "next";
 import Script from "next/script";
-import { Unbounded, Space_Grotesk, Italianno } from "next/font/google";
+import { Chakra_Petch, IBM_Plex_Sans } from "next/font/google";
 import "./globals.css";
 import Navbar from "./components/Navbar";
 import CookieBanner from "./components/CookieBanner";
 import { LanguageProvider } from "./context/LanguageContext";
 
-const unbounded = Unbounded({
+const chakraPetch = Chakra_Petch({
   subsets: ["latin"],
-  variable: "--font-unbounded",
+  weight: ["500", "600", "700"],
+  style: ["normal", "italic"],
+  variable: "--font-chakra-petch",
   display: "swap",
 });
 
-const spaceGrotesk = Space_Grotesk({
+const ibmPlexSans = IBM_Plex_Sans({
   subsets: ["latin"],
-  variable: "--font-space-grotesk",
-  display: "swap",
-});
-
-const italianno = Italianno({
-  subsets: ["latin"],
-  weight: "400",
-  variable: "--font-italianno",
+  weight: ["400", "500", "600", "700"],
+  style: ["normal", "italic"],
+  variable: "--font-ibm-plex-sans",
   display: "swap",
 });
 
@@ -106,6 +103,7 @@ const jsonLd = {
       name: "Joji Ariki",
       alternateName: "J.A",
       url: siteUrl,
+      image: `${siteUrl}/opengraph-image`,
       email: "mailto:joji.contato@hotmail.com",
       telephone: "+55-16-98834-7995",
       jobTitle: "Full-Stack Developer",
@@ -180,7 +178,7 @@ export default function RootLayout({
   return (
     <html
       lang="pt-BR"
-      className={`${unbounded.variable} ${spaceGrotesk.variable} ${italianno.variable}`}
+      className={`${chakraPetch.variable} ${ibmPlexSans.variable}`}
     >
       <body>
         {gtmId ? (

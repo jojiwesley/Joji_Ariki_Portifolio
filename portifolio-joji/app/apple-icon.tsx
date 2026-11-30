@@ -1,4 +1,5 @@
 import { ImageResponse } from "next/og";
+import { getLogoDataUri } from "./lib/logoDataUri";
 
 export const size = {
   width: 180,
@@ -8,6 +9,8 @@ export const size = {
 export const contentType = "image/png";
 
 export default function AppleIcon() {
+  const logoSrc = getLogoDataUri();
+
   return new ImageResponse(
     (
       <div
@@ -17,17 +20,20 @@ export default function AppleIcon() {
           display: "flex",
           alignItems: "center",
           justifyContent: "center",
-          backgroundColor: "#050505",
+          backgroundColor: "#050811",
+          backgroundImage:
+            "radial-gradient(circle at 80% 80%, rgba(37, 99, 235, 0.42) 0%, rgba(5, 8, 17, 0) 70%)",
           borderRadius: "36px",
-          border: "4px solid #1a1a1a",
-          fontFamily: "sans-serif",
-          fontWeight: 800,
-          fontSize: "76px",
-          letterSpacing: "-0.04em",
+          border: "4px solid #1b2742",
         }}
       >
-        <span style={{ color: "#f5f5f5" }}>J</span>
-        <span style={{ color: "#cef441" }}>.A</span>
+        <img
+          src={logoSrc}
+          alt="Joji Ariki"
+          width={68}
+          height={110}
+          style={{ objectFit: "contain" }}
+        />
       </div>
     ),
     { ...size },

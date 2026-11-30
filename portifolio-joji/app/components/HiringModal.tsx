@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { createPortal } from "react-dom";
+import Image from "next/image";
 import { useLanguage } from "../context/LanguageContext";
 
 interface HiringModalProps {
@@ -56,7 +57,7 @@ export default function HiringModal({ open, onClose }: HiringModalProps) {
         position: "fixed",
         inset: 0,
         zIndex: 200,
-        backgroundColor: "rgba(5, 5, 5, 0.82)",
+        backgroundColor: "rgba(5, 8, 17, 0.85)",
         backdropFilter: "blur(8px)",
         WebkitBackdropFilter: "blur(8px)",
         display: "flex",
@@ -73,7 +74,7 @@ export default function HiringModal({ open, onClose }: HiringModalProps) {
           maxWidth: "560px",
           maxHeight: "90vh",
           overflowY: "auto",
-          backgroundColor: "#0d0d0d",
+          backgroundColor: "var(--bg-card)",
           border: "1px solid var(--bg-border)",
           borderRadius: "8px",
           padding: "2rem",
@@ -92,44 +93,68 @@ export default function HiringModal({ open, onClose }: HiringModalProps) {
             gap: "1rem",
           }}
         >
-          <div>
-            <p
+          <div style={{ display: "flex", alignItems: "flex-start", gap: "0.9rem" }}>
+            <div
               style={{
-                fontFamily: "var(--font-body)",
-                fontSize: "0.72rem",
-                fontWeight: 600,
-                color: "var(--accent)",
-                letterSpacing: "0.18em",
-                textTransform: "uppercase",
-                marginBottom: "0.45rem",
+                width: "44px",
+                height: "44px",
+                borderRadius: "8px",
+                backgroundColor: "rgba(59, 130, 246, 0.1)",
+                border: "1px solid var(--bg-border)",
+                display: "flex",
+                alignItems: "center",
+                justifyContent: "center",
+                flexShrink: 0,
               }}
             >
-              {t.hiringModal.eyebrow}
-            </p>
-            <h2
-              id="hiring-modal-title"
-              style={{
-                fontFamily: "var(--font-display)",
-                fontSize: "clamp(1.6rem, 3vw, 2rem)",
-                fontWeight: 700,
-                lineHeight: 1.05,
-                letterSpacing: "-0.02em",
-                color: "var(--text)",
-                textTransform: "uppercase",
-                marginBottom: "0.4rem",
-              }}
-            >
-              {t.hiringModal.title}
-            </h2>
-            <p
-              style={{
-                fontFamily: "var(--font-body)",
-                fontSize: "0.9rem",
-                color: "var(--text-muted)",
-              }}
-            >
-              {t.hiringModal.subtitle}
-            </p>
+              <Image
+                src="/images/logo-joji.png"
+                alt="Joji Ariki"
+                width={203}
+                height={330}
+                style={{ height: "26px", width: "auto", objectFit: "contain" }}
+              />
+            </div>
+
+            <div>
+              <p
+                style={{
+                  fontFamily: "var(--font-body)",
+                  fontSize: "0.72rem",
+                  fontWeight: 600,
+                  color: "var(--accent)",
+                  letterSpacing: "0.18em",
+                  textTransform: "uppercase",
+                  marginBottom: "0.45rem",
+                }}
+              >
+                {t.hiringModal.eyebrow}
+              </p>
+              <h2
+                id="hiring-modal-title"
+                style={{
+                  fontFamily: "var(--font-display)",
+                  fontSize: "clamp(1.6rem, 3vw, 2rem)",
+                  fontWeight: 700,
+                  lineHeight: 1.05,
+                  letterSpacing: "-0.02em",
+                  color: "var(--text)",
+                  textTransform: "uppercase",
+                  marginBottom: "0.4rem",
+                }}
+              >
+                {t.hiringModal.title}
+              </h2>
+              <p
+                style={{
+                  fontFamily: "var(--font-body)",
+                  fontSize: "0.9rem",
+                  color: "var(--text-muted)",
+                }}
+              >
+                {t.hiringModal.subtitle}
+              </p>
+            </div>
           </div>
 
           <button
@@ -334,8 +359,9 @@ export default function HiringModal({ open, onClose }: HiringModalProps) {
         <div
           style={{
             padding: "1.15rem",
-            backgroundColor: "rgba(206, 244, 65, 0.05)",
-            border: "1px solid rgba(206, 244, 65, 0.3)",
+            background:
+              "linear-gradient(135deg, rgba(29, 78, 216, 0.20) 0%, rgba(59, 130, 246, 0.08) 100%)",
+            border: "1px solid rgba(59, 130, 246, 0.38)",
             borderRadius: "6px",
             display: "flex",
             flexDirection: "column",
@@ -371,6 +397,7 @@ export default function HiringModal({ open, onClose }: HiringModalProps) {
               href="/resume.pdf"
               target="_blank"
               rel="noopener noreferrer"
+              className="accent-gradient-btn"
               style={{
                 flex: 1,
                 minWidth: "160px",
@@ -378,17 +405,8 @@ export default function HiringModal({ open, onClose }: HiringModalProps) {
                 fontFamily: "var(--font-body)",
                 fontSize: "0.86rem",
                 fontWeight: 600,
-                color: "var(--bg)",
-                backgroundColor: "var(--accent)",
                 padding: "0.7rem 1.1rem",
                 borderRadius: "4px",
-                transition: "background-color 0.2s",
-              }}
-              onMouseEnter={(e) => {
-                e.currentTarget.style.backgroundColor = "var(--accent-light)";
-              }}
-              onMouseLeave={(e) => {
-                e.currentTarget.style.backgroundColor = "var(--accent)";
               }}
             >
               {t.hiringModal.viewResume}

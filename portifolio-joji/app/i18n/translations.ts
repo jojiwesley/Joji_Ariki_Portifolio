@@ -1,3 +1,5 @@
+import type { ProjectId, ProjectRole } from "../data/projects";
+
 export type Locale = "pt" | "en" | "es";
 
 export type TechId =
@@ -21,8 +23,6 @@ export type TechId =
   | "git"
   | "ai"
   | "architecture";
-
-export type ProjectNumber = "01" | "02" | "03" | "04";
 
 export const LOCALES: {
   code: Locale;
@@ -99,10 +99,16 @@ export interface Translations {
     headingItalic: string;
     scrollHint: string;
     viewProject: string;
+    inspectCase: string;
+    closePreview: string;
+    previousCase: string;
+    nextCase: string;
+    roles: Record<ProjectRole, string>;
     items: Record<
-      ProjectNumber,
+      ProjectId,
       {
         title: string;
+        type: string;
         description: string;
       }
     >;
@@ -249,26 +255,68 @@ export const translations: Record<Locale, Translations> = {
       headingItalic: "construí",
       scrollHint: "role para explorar →",
       viewProject: "Ver Projeto",
+      inspectCase: "Ampliar Case",
+      closePreview: "Fechar visualização",
+      previousCase: "Case anterior",
+      nextCase: "Próximo case",
+      roles: {
+        fullstack: "Atuação Full-Stack",
+        frontend: "Atuação Front-End",
+      },
       items: {
-        "01": {
-          title: "Plataforma de E-Commerce",
+        bayer: {
+          title: "Bayer — Programa Prosperar",
+          type: "Web App B2B",
           description:
-            "Loja full-stack com carrinho, checkout e pagamentos via Stripe. Construída para alta performance com Next.js App Router, Postgres e Server Actions.",
+            "Desenvolvimento full-stack de novos módulos e funcionalidades no ecossistema B2B da Bayer, unindo regras de negócio e integrações em .NET com ABP Framework e DDD à construção de interfaces corporativas em Blazor e MudBlazor.",
         },
-        "02": {
-          title: "Dashboard SaaS",
+        alexa: {
+          title: "Descubra a nova Alexa+",
+          type: "Landing Page",
           description:
-            "Painel analítico multi-tenant com dados em tempo real, controle de acesso por função e gráficos interativos construídos com Recharts.",
+            "Atuação front-end na implementação e otimização da landing page oficial da Alexa+, com foco em arquitetura moderna em Next.js e TypeScript, SEO técnico, Core Web Vitals e máxima performance de carregamento.",
         },
-        "03": {
-          title: "Design System",
+        wtc: {
+          title: "World Trade Center Ribeirão Preto",
+          type: "Plataforma Institucional",
           description:
-            "Biblioteca de componentes com mais de 40 primitivos acessíveis, suporte a tema claro/escuro e documentação no Storybook.",
+            "Desenvolvimento full-stack do portal institucional em arquitetura híbrida Blazor Web App (.NET), conectando lógica de servidor escalável, fidelidade visual ao Figma e entrega contínua via Azure DevOps.",
         },
-        "04": {
-          title: "Ferramenta CLI DevOps",
+        brahma: {
+          title: "Brahma Barbearia",
+          type: "Landing Page",
           description:
-            "Ferramenta de linha de comando para automatizar pipelines de deploy, gestão de ambientes e orquestração de contêineres Docker.",
+            "Desenvolvimento front-end da landing page oficial em Blazor Web App (.NET 8), estruturada com arquitetura modular baseada em componentes reutilizáveis e total fidelidade ao layout fornecido pelo cliente.",
+        },
+        spl: {
+          title: "SPL Engenharia",
+          type: "Site Institucional & Comercial",
+          description:
+            "Desenvolvimento full-stack da plataforma institucional e comercial em Blazor Web App (.NET 10), cobrindo arquitetura modular em .NET, camada de interface responsiva e integração de ponta a ponta com o time de design.",
+        },
+        dabi: {
+          title: "Dabi Business Park",
+          type: "Site Institucional",
+          description:
+            "Desenvolvimento full-stack do site institucional em ASP.NET Core MVC (C#), integrando estrutura de back-end, views dinâmicas responsivas e colaboração direta com o time de design desde os rafes até a publicação.",
+        },
+        terrasaltas: {
+          title: "Terras Altas",
+          type: "Site Institucional",
+          description:
+            "Desenvolvimento full-stack do portal institucional em ASP.NET Core MVC (C#), participando da arquitetura de aplicação, implementação front-end responsiva, homologação técnica e deploy em produção via Azure DevOps.",
+        },
+        kipapp: {
+          title: "Kipapp",
+          type: "Landing Page · UI/UX",
+          description:
+            "Atuação front-end e UI na concepção de landing page voltada à conversão, incluindo estruturação de wireframes, definição de Design System escalável e prototipação navegável no Figma.",
+        },
+        srmenu: {
+          title: "Sr. Menu",
+          type: "Cardápio Digital · UI/UX",
+          description:
+            "Atuação front-end e UI na criação visual e arquitetura de temas para plataforma de cardápio digital, com biblioteca de componentes reutilizáveis, wireframes e prototipagem interativa no Figma.",
         },
       },
       contactOverlay: {
@@ -463,26 +511,68 @@ export const translations: Record<Locale, Translations> = {
       headingItalic: "built",
       scrollHint: "scroll to explore →",
       viewProject: "View Project",
+      inspectCase: "Inspect Case",
+      closePreview: "Close preview",
+      previousCase: "Previous case",
+      nextCase: "Next case",
+      roles: {
+        fullstack: "Full-Stack Role",
+        frontend: "Front-End Role",
+      },
       items: {
-        "01": {
-          title: "E-Commerce Platform",
+        bayer: {
+          title: "Bayer — Programa Prosperar",
+          type: "B2B Web App",
           description:
-            "Full-stack store with cart, checkout, and Stripe payments. Built for performance with Next.js App Router, Postgres, and server actions.",
+            "Full-stack development of new modules and features across Bayer's B2B ecosystem, combining .NET business logic, ABP Framework, and DDD-driven integrations with enterprise interfaces built in Blazor and MudBlazor.",
         },
-        "02": {
-          title: "SaaS Dashboard",
+        alexa: {
+          title: "Meet the New Alexa+",
+          type: "Landing Page",
           description:
-            "Multi-tenant analytics dashboard with real-time data, role-based access, and interactive charts built with Recharts.",
+            "Front-end engineering and optimization of the official Alexa+ landing page using Next.js, React, and TypeScript, focused on technical SEO, Core Web Vitals, and high-speed rendering.",
         },
-        "03": {
-          title: "Design System",
+        wtc: {
+          title: "World Trade Center Ribeirão Preto",
+          type: "Institutional Platform",
           description:
-            "Component library with 40+ accessible primitives, dark/light theme support, and Storybook documentation.",
+            "Full-stack development of the institutional web platform on a hybrid Blazor Web App (.NET) architecture, pairing scalable server-side engineering with pixel-faithful UI from Figma and Azure DevOps delivery.",
         },
-        "04": {
-          title: "DevOps CLI Tool",
+        brahma: {
+          title: "Brahma Barbearia",
+          type: "Landing Page",
           description:
-            "Command-line tool for automating deployment pipelines, environment management, and Docker container orchestration.",
+            "Front-end development of the official landing page in Blazor Web App (.NET 8), built with a modular, component-based architecture faithfully translating the client's brand layout.",
+        },
+        spl: {
+          title: "SPL Engenharia",
+          type: "Corporate & Commercial Site",
+          description:
+            "Full-stack engineering of the corporate and commercial web platform in Blazor Web App (.NET 10), spanning modular .NET architecture, responsive component UI, and end-to-end delivery alongside the design team.",
+        },
+        dabi: {
+          title: "Dabi Business Park",
+          type: "Corporate Website",
+          description:
+            "Full-stack implementation of the corporate website in ASP.NET Core MVC (C#), combining server-side architecture, dynamic responsive views, and close collaboration with design from early wireframes to launch.",
+        },
+        terrasaltas: {
+          title: "Terras Altas",
+          type: "Corporate Website",
+          description:
+            "Full-stack development of the institutional website in ASP.NET Core MVC (C#), covering application architecture, responsive front-end implementation, QA staging, and production release via Azure DevOps.",
+        },
+        kipapp: {
+          title: "Kipapp",
+          type: "Landing Page · UI/UX",
+          description:
+            "Front-end and UI work on a conversion-focused landing page, spanning wireframes, a scalable Design System, and interactive prototyping in Figma.",
+        },
+        srmenu: {
+          title: "Sr. Menu",
+          type: "Digital Menu · UI/UX",
+          description:
+            "Front-end and UI contribution to visual theming and interface architecture for a digital menu platform, delivering reusable component libraries, wireframes, and navigable prototypes in Figma.",
         },
       },
       contactOverlay: {
@@ -677,26 +767,68 @@ export const translations: Record<Locale, Translations> = {
       headingItalic: "creado",
       scrollHint: "desliza para explorar →",
       viewProject: "Ver Proyecto",
+      inspectCase: "Ampliar Case",
+      closePreview: "Cerrar vista previa",
+      previousCase: "Case anterior",
+      nextCase: "Siguiente case",
+      roles: {
+        fullstack: "Rol Full-Stack",
+        frontend: "Rol Front-End",
+      },
       items: {
-        "01": {
-          title: "Plataforma E-Commerce",
+        bayer: {
+          title: "Bayer — Programa Prosperar",
+          type: "Web App B2B",
           description:
-            "Tienda full-stack con carrito, checkout y pagos con Stripe. Construida para alto rendimiento con Next.js App Router, Postgres y Server Actions.",
+            "Desarrollo full-stack de nuevos módulos y funcionalidades en el ecosistema B2B de Bayer, integrando reglas de negocio e integraciones en .NET con ABP Framework y DDD junto a interfaces corporativas en Blazor y MudBlazor.",
         },
-        "02": {
-          title: "Dashboard SaaS",
+        alexa: {
+          title: "Descubre la nueva Alexa+",
+          type: "Landing Page",
           description:
-            "Panel analítico multi-tenant con datos en tiempo real, acceso basado en roles y gráficos interactivos hechos con Recharts.",
+            "Desarrollo front-end y optimización de la landing page oficial de Alexa+ con Next.js, React y TypeScript, enfocado en SEO técnico, Core Web Vitals y máximo rendimiento.",
         },
-        "03": {
-          title: "Design System",
+        wtc: {
+          title: "World Trade Center Ribeirão Preto",
+          type: "Plataforma Institucional",
           description:
-            "Biblioteca de componentes con más de 40 primitivos accesibles, soporte para tema oscuro/claro y documentación en Storybook.",
+            "Desarrollo full-stack del portal institucional en arquitectura híbrida Blazor Web App (.NET), combinando lógica de servidor escalable, fidelidad visual al diseño en Figma y entrega continua con Azure DevOps.",
         },
-        "04": {
-          title: "Herramienta CLI DevOps",
+        brahma: {
+          title: "Brahma Barbearia",
+          type: "Landing Page",
           description:
-            "Herramienta de línea de comandos para automatizar pipelines de despliegue, gestión de entornos y orquestación de contenedores Docker.",
+            "Desarrollo front-end de la landing page oficial en Blazor Web App (.NET 8), estructurada con arquitectura modular basada en componentes reutilizables y total fidelidad al diseño del cliente.",
+        },
+        spl: {
+          title: "SPL Engenharia",
+          type: "Sitio Institucional y Comercial",
+          description:
+            "Desarrollo full-stack de la plataforma institucional y comercial en Blazor Web App (.NET 10), abarcando arquitectura modular en .NET, interfaz responsiva y entrega integral junto al equipo de diseño.",
+        },
+        dabi: {
+          title: "Dabi Business Park",
+          type: "Sitio Institucional",
+          description:
+            "Desarrollo full-stack del sitio institucional en ASP.NET Core MVC (C#), integrando lógica de servidor, vistas dinámicas responsivas y trabajo conjunto con diseño desde los bocetos hasta el lanzamiento.",
+        },
+        terrasaltas: {
+          title: "Terras Altas",
+          type: "Sitio Institucional",
+          description:
+            "Desarrollo full-stack del portal institucional en ASP.NET Core MVC (C#), abarcando arquitectura de la aplicación, implementación front-end responsiva, homologación y despliegue en producción con Azure DevOps.",
+        },
+        kipapp: {
+          title: "Kipapp",
+          type: "Landing Page · UI/UX",
+          description:
+            "Trabajo de front-end y UI en una landing page orientada a la conversión, incluyendo wireframes, definición de un Design System escalable y prototipado interactivo en Figma.",
+        },
+        srmenu: {
+          title: "Sr. Menu",
+          type: "Menú Digital · UI/UX",
+          description:
+            "Participación en front-end y UI para la creación visual y arquitectura de temas de una plataforma de menú digital, con librería de componentes reutilizables, wireframes y prototipos navegables en Figma.",
         },
       },
       contactOverlay: {

@@ -183,9 +183,12 @@ export default function HeroSection() {
             const sx = (x + rowShift + STATIC_W) % STATIC_W;
             const grain = Math.random();
             if (inBand && grain > 0.948) {
-              // Subtle #cef441 phosphor speck inside CRT tracking bands
+              // Subtle Electric & Ice Blue phosphor specks inside CRT tracking bands
               const alpha = Math.min(255, Math.round(230 * intensity));
-              buf32[rowOffset + sx] = packPixel(206, 244, 65, alpha);
+              buf32[rowOffset + sx] =
+                grain > 0.974
+                  ? packPixel(147, 197, 253, alpha)
+                  : packPixel(59, 130, 246, alpha);
             } else {
               const lum = Math.min(
                 255,
@@ -413,6 +416,19 @@ export default function HeroSection() {
         width: "100%",
       }}
     >
+      {/* Subtle Electric Blue ambient glow */}
+      <div
+        aria-hidden="true"
+        style={{
+          position: "absolute",
+          inset: 0,
+          pointerEvents: "none",
+          zIndex: 0,
+          background:
+            "radial-gradient(ellipse 56% 62% at 74% 55%, rgba(29, 78, 216, 0.34) 0%, rgba(59, 130, 246, 0.16) 40%, rgba(96, 165, 250, 0.06) 64%, transparent 78%)",
+        }}
+      />
+
       <div style={{ position: "relative", zIndex: 2 }}>
       {/* Available badge */}
       <div
@@ -430,8 +446,8 @@ export default function HeroSection() {
             width: "8px",
             height: "8px",
             borderRadius: "50%",
-            backgroundColor: "var(--accent)",
-            boxShadow: "0 0 8px var(--accent)",
+            background: "var(--accent-gradient)",
+            boxShadow: "0 0 10px rgba(59, 130, 246, 0.75)",
             flexShrink: 0,
           }}
         />
@@ -465,7 +481,7 @@ export default function HeroSection() {
       >
         Joji
         <br />
-        <span style={{ color: "var(--accent)" }}>Ariki</span>
+        <span className="accent-gradient-text">Ariki</span>
       </h1>
 
       {/* Role / title */}
@@ -484,7 +500,9 @@ export default function HeroSection() {
         <span
           style={{
             fontFamily: "var(--font-italic)",
-            fontSize: "1.5em",
+            fontStyle: "italic",
+            fontWeight: 700,
+            fontSize: "1.08em",
             color: "var(--accent-light)",
           }}
         >
@@ -520,27 +538,22 @@ export default function HeroSection() {
         <button
           type="button"
           onClick={() => setHiringOpen(true)}
-          className="hero-cta"
+          className="hero-cta accent-gradient-btn"
           style={{
             fontFamily: "var(--font-body)",
             fontSize: "0.9rem",
             fontWeight: 600,
-            color: "var(--bg)",
-            backgroundColor: "var(--accent)",
             padding: "0.75rem 1.75rem",
             borderRadius: "4px",
             border: "none",
             letterSpacing: "0.03em",
             cursor: "pointer",
-            transition: "background-color 0.2s, transform 0.2s",
             display: "inline-block",
           }}
           onMouseEnter={(e) => {
-            (e.currentTarget as HTMLElement).style.backgroundColor = "var(--accent-light)";
             (e.currentTarget as HTMLElement).style.transform = "translateY(-2px)";
           }}
           onMouseLeave={(e) => {
-            (e.currentTarget as HTMLElement).style.backgroundColor = "var(--accent)";
             (e.currentTarget as HTMLElement).style.transform = "translateY(0)";
           }}
         >
@@ -694,7 +707,7 @@ export default function HeroSection() {
               right: "6%",
               height: "10px",
               background:
-                "linear-gradient(to bottom, transparent 0%, rgba(206, 244, 65, 0.42) 45%, rgba(255, 255, 255, 0.55) 50%, rgba(206, 244, 65, 0.35) 55%, transparent 100%)",
+                "linear-gradient(to bottom, transparent 0%, rgba(29, 78, 216, 0.5) 28%, rgba(59, 130, 246, 0.55) 45%, rgba(255, 255, 255, 0.52) 50%, rgba(147, 197, 253, 0.45) 65%, transparent 100%)",
               mixBlendMode: "screen",
               pointerEvents: "none",
               opacity: 0,

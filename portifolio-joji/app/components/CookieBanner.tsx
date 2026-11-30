@@ -85,7 +85,7 @@ export default function CookieBanner() {
         maxWidth: "400px",
         width: "calc(100vw - 2.5rem)",
         zIndex: 110,
-        backgroundColor: "#0d0d0d",
+        backgroundColor: "var(--bg-card)",
         border: "1px solid var(--bg-border)",
         borderRadius: "8px",
         padding: "1.25rem 1.35rem",
@@ -153,25 +153,17 @@ export default function CookieBanner() {
         <button
           type="button"
           onClick={() => saveConsent("accepted")}
+          className="accent-gradient-btn"
           style={{
             flex: 1,
             minWidth: "130px",
             fontFamily: "var(--font-body)",
             fontSize: "0.8rem",
             fontWeight: 600,
-            color: "var(--bg)",
-            backgroundColor: "var(--accent)",
             border: "none",
             borderRadius: "4px",
             padding: "0.6rem 0.9rem",
             cursor: "pointer",
-            transition: "background-color 0.2s",
-          }}
-          onMouseEnter={(e) => {
-            e.currentTarget.style.backgroundColor = "var(--accent-light)";
-          }}
-          onMouseLeave={(e) => {
-            e.currentTarget.style.backgroundColor = "var(--accent)";
           }}
         >
           {t.cookies.acceptAll}

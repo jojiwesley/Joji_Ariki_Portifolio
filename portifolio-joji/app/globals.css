@@ -1,23 +1,28 @@
 @import "tailwindcss";
 
 :root {
-  --accent: #cef441;
-  --accent-dim: #9bc22d;
-  --accent-light: #ccf381;
-  --bg: #050505;
-  --bg-card: #0d0d0d;
-  --bg-border: #1a1a1a;
-  --text: #f5f5f5;
-  --text-muted: #888888;
-  --text-dim: #555555;
+  --accent: #3b82f6;
+  --accent-dim: #1d4ed8;
+  --accent-light: #60a5fa;
+  --accent-ice: #93c5fd;
+  --sunset-gold: #60a5fa;
+  --bg: #050811;
+  --bg-card: #0b1120;
+  --bg-border: #1b2742;
+  --text: #f3f7ff;
+  --text-muted: #94a3b8;
+  --text-dim: #64748b;
   --white: #ffffff;
-  --cyan: #00b7d7;
+  --cyan: #93c5fd;
+  --accent-gradient: linear-gradient(135deg, #1d4ed8 0%, #3b82f6 52%, #60a5fa 100%);
 }
 
 @theme inline {
   --color-accent: var(--accent);
   --color-accent-dim: var(--accent-dim);
   --color-accent-light: var(--accent-light);
+  --color-accent-ice: var(--accent-ice);
+  --color-sunset-gold: var(--sunset-gold);
   --color-bg: var(--bg);
   --color-bg-card: var(--bg-card);
   --color-bg-border: var(--bg-border);
@@ -25,9 +30,9 @@
   --color-muted: var(--text-muted);
   --color-dim: var(--text-dim);
   --color-cyan: var(--cyan);
-  --font-display: var(--font-unbounded), sans-serif;
-  --font-body: var(--font-space-grotesk), sans-serif;
-  --font-italic: var(--font-italianno), cursive;
+  --font-display: var(--font-chakra-petch), sans-serif;
+  --font-body: var(--font-ibm-plex-sans), sans-serif;
+  --font-italic: var(--font-chakra-petch), sans-serif;
 }
 
 *,
@@ -45,7 +50,7 @@ html {
 }
 
 body {
-  font-family: var(--font-space-grotesk), "Space Grotesk", sans-serif;
+  font-family: var(--font-ibm-plex-sans), "IBM Plex Sans", sans-serif;
   background: var(--bg);
   color: var(--text);
   line-height: 1.6;
@@ -54,8 +59,28 @@ body {
 }
 
 ::selection {
-  background: var(--accent);
-  color: var(--bg);
+  background: #3b82f6;
+  color: #ffffff;
+}
+
+.accent-gradient-text {
+  background: linear-gradient(115deg, #3b82f6 0%, #60a5fa 52%, #93c5fd 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.accent-gradient-btn {
+  background: linear-gradient(135deg, #1d4ed8 0%, #2563eb 52%, #3b82f6 100%);
+  color: #ffffff;
+  text-shadow: 0 1px 4px rgba(5, 8, 17, 0.3);
+  box-shadow: 0 6px 24px rgba(37, 99, 235, 0.38);
+  transition: filter 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.accent-gradient-btn:hover {
+  filter: brightness(1.12);
+  box-shadow: 0 10px 30px rgba(59, 130, 246, 0.45);
 }
 
 ::-webkit-scrollbar {

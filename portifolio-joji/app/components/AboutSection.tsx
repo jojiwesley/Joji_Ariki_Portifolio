@@ -103,11 +103,12 @@ export default function AboutSection({ embedded = false }: { embedded?: boolean 
           >
             {t.about.headingPrefix}
             <span
+              className="accent-gradient-text"
               style={{
                 fontFamily: "var(--font-italic)",
-                fontSize: "1.2em",
-                color: "var(--accent)",
-                textTransform: "none",
+                fontStyle: "italic",
+                fontSize: "1em",
+                paddingRight: "0.08em",
                 letterSpacing: 0,
               }}
             >
@@ -154,11 +155,11 @@ export default function AboutSection({ embedded = false }: { embedded?: boolean 
             {stats.map((s) => (
               <div key={s.id} className="about-stat">
                 <p
+                  className="accent-gradient-text"
                   style={{
                     fontFamily: "var(--font-display)",
                     fontSize: "clamp(2rem, 4vw, 2.75rem)",
                     fontWeight: 700,
-                    color: "var(--accent)",
                     lineHeight: 1,
                     marginBottom: "0.3rem",
                   }}

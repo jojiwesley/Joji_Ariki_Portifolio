@@ -127,8 +127,8 @@ export async function POST(request: Request) {
   const safeMessage = escapeHtml(message).replaceAll("\n", "<br />");
 
   const html = `
-    <div style="font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; max-width: 600px; margin: 0 auto; padding: 24px; background-color: #0d0d0d; color: #f5f5f5; border: 1px solid #1a1a1a; border-radius: 6px;">
-      <p style="margin: 0 0 8px; font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase; color: #cef441; font-weight: 700;">
+    <div style="font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; max-width: 600px; margin: 0 auto; padding: 24px; background-color: #0b1120; color: #f3f7ff; border: 1px solid #1b2742; border-radius: 6px;">
+      <p style="margin: 0 0 8px; font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase; color: #60a5fa; font-weight: 700;">
         Novo contato via Portfólio
       </p>
       <h2 style="margin: 0 0 20px; font-size: 20px; color: #ffffff;">
@@ -136,15 +136,15 @@ export async function POST(request: Request) {
       </h2>
       <table style="width: 100%; border-collapse: collapse; margin-bottom: 20px;">
         <tr>
-          <td style="padding: 8px 0; color: #888888; font-size: 13px; width: 90px;">Nome</td>
-          <td style="padding: 8px 0; color: #f5f5f5; font-size: 14px;">${safeName}</td>
+          <td style="padding: 8px 0; color: #94a3b8; font-size: 13px; width: 90px;">Nome</td>
+          <td style="padding: 8px 0; color: #f3f7ff; font-size: 14px;">${safeName}</td>
         </tr>
         <tr>
-          <td style="padding: 8px 0; color: #888888; font-size: 13px;">E-mail</td>
-          <td style="padding: 8px 0; color: #cef441; font-size: 14px;">${safeEmail}</td>
+          <td style="padding: 8px 0; color: #94a3b8; font-size: 13px;">E-mail</td>
+          <td style="padding: 8px 0; color: #93c5fd; font-size: 14px;">${safeEmail}</td>
         </tr>
       </table>
-      <div style="padding: 16px; background-color: #050505; border: 1px solid #1a1a1a; border-radius: 4px; color: #f5f5f5; font-size: 14px; line-height: 1.6;">
+      <div style="padding: 16px; background-color: #050811; border: 1px solid #1b2742; border-radius: 4px; color: #f3f7ff; font-size: 14px; line-height: 1.6;">
         ${safeMessage}
       </div>
     </div>

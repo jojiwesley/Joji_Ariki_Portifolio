@@ -192,7 +192,7 @@ function TechCard({
       onMouseLeave={() => setHovered(false)}
       className="tech-card"
       style={{
-        backgroundColor: hovered ? "#0d0d0d" : "var(--bg)",
+        backgroundColor: hovered ? "var(--bg-card)" : "var(--bg)",
         border: `1px solid ${hovered ? "var(--accent)" : "var(--bg-border)"}`,
         padding: "1.65rem",
         height: "100%",
@@ -211,13 +211,13 @@ function TechCard({
           style={{
             width: "42px",
             height: "42px",
-            backgroundColor: hovered ? "var(--accent)" : "#111",
+            background: hovered ? "var(--accent-gradient)" : "#111b30",
             display: "flex",
             alignItems: "center",
             justifyContent: "center",
             borderRadius: "4px",
-            color: hovered ? "#050505" : "var(--text-muted)",
-            transition: "background-color 0.2s, color 0.2s",
+            color: hovered ? "#ffffff" : "var(--text-muted)",
+            transition: "background 0.2s, color 0.2s",
             flexShrink: 0,
           }}
         >
@@ -312,9 +312,9 @@ function TechCard({
               position: "absolute",
               left: 0,
               top: 0,
-              height: "1px",
+              height: "2px",
               width: hovered ? `${tech.capacity}%` : "0%",
-              backgroundColor: "var(--accent)",
+              background: "var(--accent-gradient)",
               transition: "width 0.6s ease",
             }}
           />
