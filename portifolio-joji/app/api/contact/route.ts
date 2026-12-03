@@ -26,6 +26,11 @@ function asTrimmedString(value: unknown): string {
   return typeof value === "string" ? value.trim() : "";
 }
 
+function cleanEnv(value: string | undefined): string {
+  if (!value) return "";
+  return value.trim().replace(/^["']|["']$/g, "").trim();
+}
+
 export async function POST(request: Request) {
   let body: ContactPayload;
   try {
@@ -62,7 +67,7 @@ export async function POST(request: Request) {
     return NextResponse.json({ error: "CONSENT_REQUIRED" }, { status: 400 });
   }
 
-  const recaptchaSecret = process.env.RECAPTCHA_SECRET_KEY;
+  const recaptchaSecret = cleanEnv(process.env.RECAPTCHA_SECRET_KEY);
   if (recaptchaSecret) {
     const recaptchaToken = asTrimmedString(body.recaptchaToken);
     if (!recaptchaToken) {
@@ -108,7 +113,7 @@ export async function POST(request: Request) {
     }
   }
 
-  const apiKey = process.env.RESEND_API_KEY;
+  const apiKey = cleanEnv(process.env.RESEND_API_KEY);
   if (!apiKey) {
     return NextResponse.json(
       { error: "EMAIL_NOT_CONFIGURED" },
@@ -117,9 +122,9 @@ export async function POST(request: Request) {
   }
 
   const from =
-    process.env.RESEND_FROM_EMAIL ||
+    cleanEnv(process.env.RESEND_FROM_EMAIL) ||
     "Joji Ariki Portfolio <onboarding@resend.dev>";
-  const to = process.env.CONTACT_TO_EMAIL || "joji.contato@hotmail.com";
+  const to = cleanEnv(process.env.CONTACT_TO_EMAIL) || "joji.contato@hotmail.com";
 
   const safeName = escapeHtml(name);
   const safeEmail = escapeHtml(email);
@@ -171,7 +176,7 @@ export async function POST(request: Request) {
     });
 
     if (error) {
-      console.error("Resend error:", error);
+      console.error("Resend error:", JSON.stringify(error));
       return NextResponse.json({ error: "SEND_FAILED" }, { status: 502 });
     }
 
