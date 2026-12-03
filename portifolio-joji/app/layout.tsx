@@ -4,6 +4,7 @@ import { Chakra_Petch, IBM_Plex_Sans } from "next/font/google";
 import "./globals.css";
 import Navbar from "./components/Navbar";
 import CookieBanner from "./components/CookieBanner";
+import WhatsAppWidget from "./components/WhatsAppWidget";
 import { LanguageProvider } from "./context/LanguageContext";
 
 const chakraPetch = Chakra_Petch({
@@ -229,6 +230,7 @@ dataLayer.push({'gtm.start': new Date().getTime(), event: 'gtm.js'});`}
           <Navbar />
           {children}
           <CookieBanner />
+          <WhatsAppWidget />
         </LanguageProvider>
       </body>
     </html>

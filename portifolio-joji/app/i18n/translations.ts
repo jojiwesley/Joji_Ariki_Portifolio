@@ -194,6 +194,15 @@ export interface Translations {
     essentialOnly: string;
     policyLink: string;
   };
+  whatsapp: {
+    openChat: string;
+    closeChat: string;
+    onlineStatus: string;
+    greeting: string;
+    placeholder: string;
+    sendLabel: string;
+    quickReplies: string[];
+  };
   privacy: {
     backHome: string;
     eyebrow: string;
@@ -428,6 +437,20 @@ export const translations: Record<Locale, Translations> = {
       acceptAll: "Aceitar todos",
       essentialOnly: "Apenas essenciais",
       policyLink: "Política de Privacidade",
+    },
+    whatsapp: {
+      openChat: "Abrir chat no WhatsApp",
+      closeChat: "Fechar chat",
+      onlineStatus: "Responde rápido",
+      greeting:
+        "Olá! Como posso ajudar com o seu projeto ou vaga? Escreva sua mensagem abaixo e continue direto no WhatsApp.",
+      placeholder: "Digite sua mensagem...",
+      sendLabel: "Enviar no WhatsApp",
+      quickReplies: [
+        "Quero um orçamento",
+        "Oportunidade / Vaga",
+        "Tirar uma dúvida",
+      ],
     },
     privacy: {
       backHome: "Voltar ao portfólio",
@@ -708,6 +731,20 @@ export const translations: Record<Locale, Translations> = {
       essentialOnly: "Essential only",
       policyLink: "Privacy Policy",
     },
+    whatsapp: {
+      openChat: "Open WhatsApp chat",
+      closeChat: "Close chat",
+      onlineStatus: "Replies fast",
+      greeting:
+        "Hi there! How can I help with your project or role? Write your message below and continue directly on WhatsApp.",
+      placeholder: "Type your message...",
+      sendLabel: "Send on WhatsApp",
+      quickReplies: [
+        "Project quote",
+        "Job opportunity",
+        "Quick question",
+      ],
+    },
     privacy: {
       backHome: "Back to portfolio",
       eyebrow: "LGPD & GDPR",
@@ -987,6 +1024,20 @@ export const translations: Record<Locale, Translations> = {
       acceptAll: "Aceptar todas",
       essentialOnly: "Solo esenciales",
       policyLink: "Política de Privacidad",
+    },
+    whatsapp: {
+      openChat: "Abrir chat en WhatsApp",
+      closeChat: "Cerrar chat",
+      onlineStatus: "Responde rápido",
+      greeting:
+        "¡Hola! ¿Cómo puedo ayudarte con tu proyecto o vacante? Escribe tu mensaje abajo y continúa directo en WhatsApp.",
+      placeholder: "Escribe tu mensaje...",
+      sendLabel: "Enviar por WhatsApp",
+      quickReplies: [
+        "Cotizar un proyecto",
+        "Oportunidad laboral",
+        "Consulta rápida",
+      ],
     },
     privacy: {
       backHome: "Volver al portafolio",
