@@ -123,6 +123,27 @@ export interface Translations {
       builtWith: string;
     };
   };
+  projectsPage: {
+    backHome: string;
+    eyebrow: string;
+    headingPrefix: string;
+    headingItalic: string;
+    subtitle: string;
+    contactSuccessBadge: string;
+    contactSuccessTitle: string;
+    contactSuccessSubtitle: string;
+    thankYouHeadingPrefix: string;
+    thankYouHeadingItalic: string;
+    exploreProjects: string;
+    catalogSectionTitle: string;
+    dismissNotice: string;
+    filterAll: string;
+    filterFullstack: string;
+    filterFrontend: string;
+    visitLive: string;
+    linkSoon: string;
+    sendAnotherMessage: string;
+  };
   skills: {
     eyebrow: string;
     subtitle: string;
@@ -189,7 +210,7 @@ export interface Translations {
 export const translations: Record<Locale, Translations> = {
   pt: {
     meta: {
-      title: "Joji Ariki — Desenvolvedor Full-Stack (.NET · React · Next.js)",
+      title: "Joji Ariki | Desenvolvedor Full-Stack (.NET · React · Next.js)",
     },
     nav: {
       home: "Início",
@@ -203,11 +224,11 @@ export const translations: Record<Locale, Translations> = {
     },
     hero: {
       badge: "Disponível para Projetos & Vagas",
-      rolePrefix: "Desenvolvedor Full-Stack ",
-      roleItalic: ".NET & React",
-      roleSuffix: " · Next.js · TypeScript",
+      rolePrefix: "Transformando desafios em ",
+      roleItalic: "plataformas digitais",
+      roleSuffix: " de alto impacto. Eu sou",
       description:
-        "Mais de 5 anos projetando e entregando aplicações web modernas e escaláveis para empresas e multinacionais — unindo .NET / C#, React / Next.js e engenharia assistida por IA.",
+        "Engenheiro Full-Stack com +5 anos entregando aplicações escaláveis para empresas e multinacionais em .NET, React, Next.js, TypeScript e IA.",
       hireMe: "Contratação",
       viewWork: "Ver Projetos",
       contactMe: "Falar Comigo",
@@ -239,12 +260,12 @@ export const translations: Record<Locale, Translations> = {
       headingPrefix: "Engenharia com foco em ",
       headingItalic: "produto",
       paragraph1:
-        "Sou um desenvolvedor apaixonado por transformar ideias em produtos digitais que realmente fazem sentido para quem usa. Ao longo dos últimos 5 anos, aprendi que bom software não é só código funcionando — é clareza, cuidado nos detalhes e a capacidade de ouvir o negócio para resolver o problema certo.",
+        "Sou um desenvolvedor apaixonado por transformar ideias em produtos digitais que realmente fazem sentido para quem usa. Ao longo dos últimos 5 anos, aprendi que bom software não é só código funcionando: é clareza, cuidado nos detalhes e a capacidade de ouvir o negócio para resolver o problema certo.",
       paragraph2:
-        "Formado em Ciências da Computação, transito com naturalidade entre o design da interface e a lógica por trás do sistema, sempre buscando simplicidade, performance e autonomia. Uso inteligência artificial no dia a dia para criar e iterar mais rápido, sem abrir mão do acabamento — seja integrando um time de produto ou conduzindo um projeto do zero com clientes.",
+        "Formado em Ciências da Computação, transito com naturalidade entre o design da interface e a lógica por trás do sistema, sempre buscando simplicidade, performance e autonomia. Uso inteligência artificial no dia a dia para criar e iterar mais rápido, sem abrir mão do acabamento, seja integrando um time de produto ou conduzindo um projeto do zero com clientes.",
       stats: {
         experience: "Anos de Experiência",
-        projects: "Plataformas em Produção",
+        projects: "Projetos",
         languages: "Idiomas (PT · EN · ES)",
       },
       techLabel: "Stack principal",
@@ -265,7 +286,7 @@ export const translations: Record<Locale, Translations> = {
       },
       items: {
         bayer: {
-          title: "Bayer — Programa Prosperar",
+          title: "Bayer: Programa Prosperar",
           type: "Web App B2B",
           description:
             "Desenvolvimento full-stack de novos módulos e funcionalidades no ecossistema B2B da Bayer, unindo regras de negócio e integrações em .NET com ABP Framework e DDD à construção de interfaces corporativas em Blazor e MudBlazor.",
@@ -327,7 +348,7 @@ export const translations: Record<Locale, Translations> = {
         description:
           "Disponível para projetos sob demanda, consultoria técnica e posições full-time remotas. Envie uma mensagem e vamos conversar.",
         sendMessage: "Enviar Mensagem",
-        copyright: "© 2026 Joji Ariki — Todos os direitos reservados",
+        copyright: "© 2026 Joji Ariki. Todos os direitos reservados",
         builtWith: "Feito com Next.js & GSAP",
       },
     },
@@ -366,7 +387,7 @@ export const translations: Record<Locale, Translations> = {
       headingItalic: "juntos",
       description:
         "Disponível para projetos sob demanda, consultoria técnica e posições full-time remotas. Me mande uma mensagem direta ou preencha o formulário.",
-      location: "Ribeirão Preto, SP — Brasil",
+      location: "Ribeirão Preto, SP, Brasil",
       sentTitle: "Mensagem enviada!",
       sentSubtitle:
         "Recebi seu contato e responderei em joji.contato@hotmail.com o mais breve possível.",
@@ -397,7 +418,7 @@ export const translations: Record<Locale, Translations> = {
         submitIdle: "Enviar Mensagem →",
         submitSending: "Enviando…",
       },
-      copyright: "© 2026 Joji Ariki — Todos os direitos reservados",
+      copyright: "© 2026 Joji Ariki. Todos os direitos reservados",
       backToTop: "Voltar ao topo ↑",
     },
     cookies: {
@@ -414,7 +435,7 @@ export const translations: Record<Locale, Translations> = {
       title: "Política de Privacidade",
       lastUpdated: "Última atualização: Novembro de 2026",
       intro:
-        "Esta Política de Privacidade explica como seus dados pessoais são tratados ao navegar neste portfólio ou enviar uma mensagem pelo formulário de contato, em conformidade com a Lei Geral de Proteção de Dados (LGPD — Lei nº 13.709/2018) e com o Regulamento Geral sobre a Proteção de Dados (GDPR).",
+        "Esta Política de Privacidade explica como seus dados pessoais são tratados ao navegar neste portfólio ou enviar uma mensagem pelo formulário de contato, em conformidade com a Lei Geral de Proteção de Dados (LGPD, Lei nº 13.709/2018) e com o Regulamento Geral sobre a Proteção de Dados (GDPR).",
       sections: [
         {
           title: "1. Controlador e Contato",
@@ -442,10 +463,33 @@ export const translations: Record<Locale, Translations> = {
         },
       ],
     },
+    projectsPage: {
+      backHome: "Voltar ao portfólio",
+      eyebrow: "Catálogo Completo",
+      headingPrefix: "Todos os ",
+      headingItalic: "Projetos",
+      subtitle:
+        "Uma visão direta das plataformas, sistemas B2B, landing pages e interfaces construídas em produção.",
+      contactSuccessBadge: "Mensagem Enviada",
+      contactSuccessTitle: "Obrigado pelo contato!",
+      contactSuccessSubtitle:
+        "Recebi sua mensagem e vou responder o quanto antes. Enquanto isso, explore abaixo os projetos que construí e acesse cada plataforma em produção.",
+      thankYouHeadingPrefix: "Obrigado pelo ",
+      thankYouHeadingItalic: "contato",
+      exploreProjects: "Explorar projetos",
+      catalogSectionTitle: "Projetos em Produção",
+      dismissNotice: "Fechar aviso",
+      filterAll: "Todos",
+      filterFullstack: "Full-Stack",
+      filterFrontend: "Front-End",
+      visitLive: "Acessar em produção",
+      linkSoon: "Link em produção em breve",
+      sendAnotherMessage: "Enviar outra mensagem",
+    },
   },
   en: {
     meta: {
-      title: "Joji Ariki — Full-Stack Developer (.NET · React · Next.js)",
+      title: "Joji Ariki | Full-Stack Developer (.NET · React · Next.js)",
     },
     nav: {
       home: "Home",
@@ -459,11 +503,11 @@ export const translations: Record<Locale, Translations> = {
     },
     hero: {
       badge: "Available for Projects & Roles",
-      rolePrefix: "Full-Stack Developer ",
-      roleItalic: ".NET & React",
-      roleSuffix: " · Next.js · TypeScript",
+      rolePrefix: "Turning bold ideas into ",
+      roleItalic: "digital platforms",
+      roleSuffix: " built to scale. I'm",
       description:
-        "5+ years designing and shipping modern, scalable web applications for corporate and multinational clients — combining .NET / C#, React / Next.js, and AI-assisted engineering.",
+        "Full-Stack Engineer with 5+ years shipping high-performance web applications for corporate and multinational teams with .NET, React, Next.js, TypeScript, and AI.",
       hireMe: "Hire Me",
       viewWork: "View Work",
       contactMe: "Contact Me",
@@ -495,12 +539,12 @@ export const translations: Record<Locale, Translations> = {
       headingPrefix: "Engineering focused on ",
       headingItalic: "product",
       paragraph1:
-        "I'm a developer who genuinely enjoys turning ideas into digital products that feel right to the people using them. Over the past 5+ years, I've learned that great software isn't just working code — it's clarity, attention to detail, and listening closely to solve the right problem.",
+        "I'm a developer who genuinely enjoys turning ideas into digital products that feel right to the people using them. Over the past 5+ years, I've learned that great software isn't just working code: it's clarity, attention to detail, and listening closely to solve the right problem.",
       paragraph2:
-        "With a background in Computer Science, I move comfortably between thoughtful interfaces and the architecture behind them, always aiming for simplicity and reliability. I use AI every day to build and iterate faster without sacrificing craft — whether joining a product team or partnering directly with clients from idea to launch.",
+        "With a background in Computer Science, I move comfortably between thoughtful interfaces and the architecture behind them, always aiming for simplicity and reliability. I use AI every day to build and iterate faster without sacrificing craft, whether joining a product team or partnering directly with clients from idea to launch.",
       stats: {
         experience: "Years Experience",
-        projects: "Production Platforms",
+        projects: "Projects",
         languages: "Languages (PT · EN · ES)",
       },
       techLabel: "Core stack",
@@ -521,7 +565,7 @@ export const translations: Record<Locale, Translations> = {
       },
       items: {
         bayer: {
-          title: "Bayer — Programa Prosperar",
+          title: "Bayer: Programa Prosperar",
           type: "B2B Web App",
           description:
             "Full-stack development of new modules and features across Bayer's B2B ecosystem, combining .NET business logic, ABP Framework, and DDD-driven integrations with enterprise interfaces built in Blazor and MudBlazor.",
@@ -583,7 +627,7 @@ export const translations: Record<Locale, Translations> = {
         description:
           "Available for freelance contracts, technical consulting, and remote full-time roles. Drop me a message and let's build something great.",
         sendMessage: "Send a Message",
-        copyright: "© 2026 Joji Ariki — All rights reserved",
+        copyright: "© 2026 Joji Ariki. All rights reserved",
         builtWith: "Built with Next.js & GSAP",
       },
     },
@@ -622,10 +666,10 @@ export const translations: Record<Locale, Translations> = {
       headingItalic: "together",
       description:
         "Available for freelance contracts, technical consulting, and remote full-time roles. Reach out directly or send a message using the form.",
-      location: "Ribeirão Preto, SP — Brazil",
+      location: "Ribeirão Preto, SP, Brazil",
       sentTitle: "Message sent!",
       sentSubtitle:
-        "Thanks for reaching out — I'll reply from joji.contato@hotmail.com as soon as possible.",
+        "Thanks for reaching out. I'll reply from joji.contato@hotmail.com as soon as possible.",
       sentAnother: "Send another message",
       errorTitle: "Could not send message",
       errorGeneric:
@@ -653,7 +697,7 @@ export const translations: Record<Locale, Translations> = {
         submitIdle: "Send Message →",
         submitSending: "Sending…",
       },
-      copyright: "© 2026 Joji Ariki — All rights reserved",
+      copyright: "© 2026 Joji Ariki. All rights reserved",
       backToTop: "Back to top ↑",
     },
     cookies: {
@@ -698,10 +742,33 @@ export const translations: Record<Locale, Translations> = {
         },
       ],
     },
+    projectsPage: {
+      backHome: "Back to portfolio",
+      eyebrow: "Complete Catalog",
+      headingPrefix: "All ",
+      headingItalic: "Projects",
+      subtitle:
+        "A direct look at the web platforms, B2B systems, landing pages, and interfaces shipped to production.",
+      contactSuccessBadge: "Message Sent",
+      contactSuccessTitle: "Thanks for reaching out!",
+      contactSuccessSubtitle:
+        "I received your message and will reply as soon as possible. In the meantime, explore the platforms I built below and visit each live project.",
+      thankYouHeadingPrefix: "Thanks for ",
+      thankYouHeadingItalic: "reaching out",
+      exploreProjects: "Explore projects",
+      catalogSectionTitle: "Live Projects",
+      dismissNotice: "Dismiss notice",
+      filterAll: "All",
+      filterFullstack: "Full-Stack",
+      filterFrontend: "Front-End",
+      visitLive: "Visit live project",
+      linkSoon: "Production link coming soon",
+      sendAnotherMessage: "Send another message",
+    },
   },
   es: {
     meta: {
-      title: "Joji Ariki — Desarrollador Full-Stack (.NET · React · Next.js)",
+      title: "Joji Ariki | Desarrollador Full-Stack (.NET · React · Next.js)",
     },
     nav: {
       home: "Inicio",
@@ -715,11 +782,11 @@ export const translations: Record<Locale, Translations> = {
     },
     hero: {
       badge: "Disponible para Proyectos y Puestos",
-      rolePrefix: "Desarrollador Full-Stack ",
-      roleItalic: ".NET & React",
-      roleSuffix: " · Next.js · TypeScript",
+      rolePrefix: "Convirtiendo desafíos en ",
+      roleItalic: "plataformas digitales",
+      roleSuffix: " de alto impacto. Soy",
       description:
-        "Más de 5 años diseñando y construyendo aplicaciones web modernas y escalables para empresas y multinacionales — combinando .NET / C#, React / Next.js e ingeniería asistida por IA.",
+        "Ingeniero Full-Stack con +5 años creando aplicaciones escalables para empresas y multinacionales con .NET, React, Next.js, TypeScript e IA.",
       hireMe: "Contratación",
       viewWork: "Ver Proyectos",
       contactMe: "Contáctame",
@@ -751,12 +818,12 @@ export const translations: Record<Locale, Translations> = {
       headingPrefix: "Ingeniería enfocada en ",
       headingItalic: "producto",
       paragraph1:
-        "Soy un desarrollador apasionado por transformar ideas en productos digitales que realmente tengan sentido para quien los usa. A lo largo de más de 5 años, aprendí que un buen software no es solo código que funciona — es claridad, cuidado en los detalles y saber escuchar para resolver el problema correcto.",
+        "Soy un desarrollador apasionado por transformar ideas en productos digitales que realmente tengan sentido para quien los usa. A lo largo de más de 5 años, aprendí que un buen software no es solo código que funciona: es claridad, cuidado en los detalles y saber escuchar para resolver el problema correcto.",
       paragraph2:
-        "Graduado en Ciencias de la Computación, me muevo con naturalidad entre el diseño de la interfaz y la lógica detrás del sistema, buscando siempre simplicidad y buen rendimiento. Uso la inteligencia artificial en mi día a día para crear e iterar más rápido sin perder el nivel de detalle — ya sea integrándome a un equipo de producto o llevando un proyecto de principio a fin con clientes.",
+        "Graduado en Ciencias de la Computación, me muevo con naturalidad entre el diseño de la interfaz y la lógica detrás del sistema, buscando siempre simplicidad y buen rendimiento. Uso la inteligencia artificial en mi día a día para crear e iterar más rápido sin perder el nivel de detalle, ya sea integrándome a un equipo de producto o llevando un proyecto de principio a fin con clientes.",
       stats: {
         experience: "Años de Experiencia",
-        projects: "Plataformas en Producción",
+        projects: "Proyectos",
         languages: "Idiomas (PT · EN · ES)",
       },
       techLabel: "Stack principal",
@@ -777,7 +844,7 @@ export const translations: Record<Locale, Translations> = {
       },
       items: {
         bayer: {
-          title: "Bayer — Programa Prosperar",
+          title: "Bayer: Programa Prosperar",
           type: "Web App B2B",
           description:
             "Desarrollo full-stack de nuevos módulos y funcionalidades en el ecosistema B2B de Bayer, integrando reglas de negocio e integraciones en .NET con ABP Framework y DDD junto a interfaces corporativas en Blazor y MudBlazor.",
@@ -839,7 +906,7 @@ export const translations: Record<Locale, Translations> = {
         description:
           "Disponible para proyectos a medida, consultoría técnica y puestos full-time en remoto. Envíame un mensaje y conversemos.",
         sendMessage: "Enviar Mensaje",
-        copyright: "© 2026 Joji Ariki — Todos los derechos reservados",
+        copyright: "© 2026 Joji Ariki. Todos los derechos reservados",
         builtWith: "Hecho con Next.js & GSAP",
       },
     },
@@ -878,10 +945,10 @@ export const translations: Record<Locale, Translations> = {
       headingItalic: "juntos",
       description:
         "Disponible para proyectos a medida, consultoría técnica y puestos full-time en remoto. Contáctame directamente o envíame un mensaje con el formulario.",
-      location: "Ribeirão Preto, SP — Brasil",
+      location: "Ribeirão Preto, SP, Brasil",
       sentTitle: "¡Mensaje enviado!",
       sentSubtitle:
-        "Gracias por escribir — te responderé desde joji.contato@hotmail.com lo antes posible.",
+        "Gracias por escribir. Te responderé desde joji.contato@hotmail.com lo antes posible.",
       sentAnother: "Enviar otro mensaje",
       errorTitle: "No se pudo enviar",
       errorGeneric:
@@ -910,7 +977,7 @@ export const translations: Record<Locale, Translations> = {
         submitIdle: "Enviar Mensaje →",
         submitSending: "Enviando…",
       },
-      copyright: "© 2026 Joji Ariki — Todos los derechos reservados",
+      copyright: "© 2026 Joji Ariki. Todos los derechos reservados",
       backToTop: "Volver arriba ↑",
     },
     cookies: {
@@ -954,6 +1021,29 @@ export const translations: Record<Locale, Translations> = {
           body: "Puedes ejercer tus derechos de acceso, rectificación o supresión en cualquier momento escribiendo a joji.contato@hotmail.com. Los mensajes se conservan solo durante el tiempo necesario para gestionar la comunicación.",
         },
       ],
+    },
+    projectsPage: {
+      backHome: "Volver al portafolio",
+      eyebrow: "Catálogo Completo",
+      headingPrefix: "Todos los ",
+      headingItalic: "Proyectos",
+      subtitle:
+        "Una vista directa de las plataformas, sistemas B2B, landing pages e interfaces desplegadas en producción.",
+      contactSuccessBadge: "Mensaje Enviado",
+      contactSuccessTitle: "¡Gracias por escribir!",
+      contactSuccessSubtitle:
+        "Recibí tu mensaje y responderé lo antes posible. Mientras tanto, explora los proyectos que construí abajo y visítalos en producción.",
+      thankYouHeadingPrefix: "¡Gracias por ",
+      thankYouHeadingItalic: "escribir",
+      exploreProjects: "Explorar proyectos",
+      catalogSectionTitle: "Proyectos en Producción",
+      dismissNotice: "Cerrar aviso",
+      filterAll: "Todos",
+      filterFullstack: "Full-Stack",
+      filterFrontend: "Front-End",
+      visitLive: "Ver en producción",
+      linkSoon: "Enlace en producción pronto",
+      sendAnotherMessage: "Enviar otro mensaje",
     },
   },
 };

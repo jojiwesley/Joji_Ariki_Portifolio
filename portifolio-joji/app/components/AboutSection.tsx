@@ -5,6 +5,8 @@ import gsap from "gsap";
 import { useGSAP } from "@gsap/react";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useLanguage } from "../context/LanguageContext";
+import { PROJECTS } from "../data/projects";
+import TechIconList from "./TechIconList";
 
 gsap.registerPlugin(useGSAP, ScrollTrigger);
 
@@ -20,7 +22,7 @@ export default function AboutSection({ embedded = false }: { embedded?: boolean 
 
   const stats = [
     { id: "experience", value: "5+", label: t.about.stats.experience },
-    { id: "projects", value: "6+", label: t.about.stats.projects },
+    { id: "projects", value: String(PROJECTS.length), label: t.about.stats.projects },
     { id: "languages", value: "3", label: t.about.stats.languages },
   ];
 
@@ -44,6 +46,7 @@ export default function AboutSection({ embedded = false }: { embedded?: boolean 
       });
       gsap.from(".about-tag", {
         opacity: 0, scale: 0.85, stagger: 0.05, duration: 0.4, ease: "back.out(1.5)",
+        clearProps: "transform,opacity",
         scrollTrigger: { trigger: ".about-tag", start: "top 90%" },
       });
     },
@@ -204,26 +207,7 @@ export default function AboutSection({ embedded = false }: { embedded?: boolean 
           >
             {t.about.techLabel}
           </p>
-          <div style={{ display: "flex", flexWrap: "wrap", gap: "0.5rem" }}>
-            {techStack.map((tech) => (
-              <span
-                key={tech}
-                className="about-tag"
-                style={{
-                  fontFamily: "var(--font-body)",
-                  fontSize: "0.8rem",
-                  color: "var(--text-muted)",
-                  backgroundColor: "var(--bg-card)",
-                  border: "1px solid var(--bg-border)",
-                  padding: "0.35rem 0.85rem",
-                  borderRadius: "100px",
-                  letterSpacing: "0.02em",
-                }}
-              >
-                {tech}
-              </span>
-            ))}
-          </div>
+          <TechIconList techs={techStack} size="lg" itemClassName="about-tag" />
         </div>
       </div>
 

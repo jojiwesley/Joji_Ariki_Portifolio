@@ -28,11 +28,11 @@ const gtmId = process.env.NEXT_PUBLIC_GTM_ID || "GTM-WHW4WZC4";
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: {
-    default: "Joji Ariki (J.A) — Full-Stack Developer (.NET · React · Next.js · TypeScript)",
+    default: "Joji Ariki (J.A) | Full-Stack Developer (.NET · React · Next.js · TypeScript)",
     template: "%s | Joji Ariki",
   },
   description:
-    "Joji Ariki (J.A) — Full-Stack Developer with 5+ years of experience building scalable web platforms with .NET, C#, Blazor, React, Next.js, TypeScript, Node.js, PostgreSQL, SQL Server, Docker, Azure/AWS, and AI Agents. Based in Ribeirão Preto, SP, Brazil.",
+    "Joji Ariki (J.A), Full-Stack Developer with 5+ years of experience building scalable web platforms with .NET, C#, Blazor, React, Next.js, TypeScript, Node.js, PostgreSQL, SQL Server, Docker, Azure/AWS, and AI Agents. Based in Ribeirão Preto, SP, Brazil.",
   keywords: [
     "Joji Ariki",
     "J.A",
@@ -79,8 +79,8 @@ export const metadata: Metadata = {
   openGraph: {
     type: "website",
     url: "/",
-    siteName: "Joji Ariki — J.A",
-    title: "Joji Ariki (J.A) — Full-Stack Developer (.NET · React · Next.js · TypeScript)",
+    siteName: "Joji Ariki | J.A",
+    title: "Joji Ariki (J.A) | Full-Stack Developer (.NET · React · Next.js · TypeScript)",
     description:
       "5+ years delivering scalable web platforms with .NET, C#, React, Next.js, TypeScript, Cloud (Azure & AWS), and AI-powered engineering.",
     locale: "pt_BR",
@@ -90,14 +90,14 @@ export const metadata: Metadata = {
         url: "/images/logo-joji-og.png",
         width: 800,
         height: 800,
-        alt: "Joji Ariki — Full-Stack Developer",
+        alt: "Joji Ariki | Full-Stack Developer",
         type: "image/png",
       },
     ],
   },
   twitter: {
     card: "summary",
-    title: "Joji Ariki (J.A) — Full-Stack Developer (.NET · React · Next.js · TypeScript)",
+    title: "Joji Ariki (J.A) | Full-Stack Developer (.NET · React · Next.js · TypeScript)",
     description:
       "5+ years delivering scalable web platforms with .NET, C#, React, Next.js, TypeScript, Cloud (Azure & AWS), and AI-powered engineering.",
     images: [
@@ -105,7 +105,7 @@ export const metadata: Metadata = {
         url: "/images/logo-joji-og.png",
         width: 800,
         height: 800,
-        alt: "Joji Ariki — Full-Stack Developer",
+        alt: "Joji Ariki | Full-Stack Developer",
       },
     ],
   },
@@ -172,7 +172,7 @@ const jsonLd = {
       "@type": "WebSite",
       "@id": `${siteUrl}/#website`,
       url: siteUrl,
-      name: "Joji Ariki (J.A) — Portfolio",
+      name: "Joji Ariki (J.A) | Portfolio",
       inLanguage: ["pt-BR", "en", "es"],
       publisher: { "@id": `${siteUrl}/#person` },
     },
@@ -180,7 +180,7 @@ const jsonLd = {
       "@type": "ProfilePage",
       "@id": `${siteUrl}/#profilepage`,
       url: siteUrl,
-      name: "Joji Ariki (J.A) — Full-Stack Developer Portfolio",
+      name: "Joji Ariki (J.A) | Full-Stack Developer Portfolio",
       mainEntity: { "@id": `${siteUrl}/#person` },
       isPartOf: { "@id": `${siteUrl}/#website` },
     },

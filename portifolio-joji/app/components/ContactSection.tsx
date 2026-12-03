@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import gsap from "gsap";
 import { useGSAP } from "@gsap/react";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
@@ -45,6 +46,7 @@ const socials = [
 
 export default function ContactSection() {
   const { t } = useLanguage();
+  const router = useRouter();
   const containerRef = useRef<HTMLElement>(null);
   const [status, setStatus] = useState<"idle" | "sending" | "sent" | "error">("idle");
   const [errorCode, setErrorCode] = useState<
@@ -136,6 +138,7 @@ export default function ContactSection() {
       form.reset();
       setConsent(false);
       setStatus("sent");
+      router.push("/projects?from=contact");
     } catch {
       setErrorCode("GENERIC");
       setStatus("error");
@@ -354,33 +357,48 @@ export default function ContactSection() {
               >
                 {t.contact.sentSubtitle}
               </p>
-              <button
-                type="button"
-                onClick={() => setStatus("idle")}
-                style={{
-                  marginTop: "0.5rem",
-                  fontFamily: "var(--font-body)",
-                  fontSize: "0.82rem",
-                  fontWeight: 600,
-                  color: "var(--text)",
-                  backgroundColor: "transparent",
-                  border: "1px solid var(--bg-border)",
-                  borderRadius: "4px",
-                  padding: "0.6rem 1.2rem",
-                  cursor: "pointer",
-                  transition: "border-color 0.2s, color 0.2s",
-                }}
-                onMouseEnter={(e) => {
-                  e.currentTarget.style.borderColor = "var(--accent)";
-                  e.currentTarget.style.color = "var(--accent)";
-                }}
-                onMouseLeave={(e) => {
-                  e.currentTarget.style.borderColor = "var(--bg-border)";
-                  e.currentTarget.style.color = "var(--text)";
-                }}
-              >
-                {t.contact.sentAnother}
-              </button>
+              <div style={{ display: "flex", flexWrap: "wrap", gap: "0.75rem", marginTop: "0.5rem" }}>
+                <Link
+                  href="/projects?from=contact"
+                  className="accent-gradient-btn"
+                  style={{
+                    fontFamily: "var(--font-body)",
+                    fontSize: "0.82rem",
+                    fontWeight: 600,
+                    borderRadius: "4px",
+                    padding: "0.6rem 1.2rem",
+                  }}
+                >
+                  {t.projectsPage.headingPrefix}
+                  {t.projectsPage.headingItalic} →
+                </Link>
+                <button
+                  type="button"
+                  onClick={() => setStatus("idle")}
+                  style={{
+                    fontFamily: "var(--font-body)",
+                    fontSize: "0.82rem",
+                    fontWeight: 600,
+                    color: "var(--text)",
+                    backgroundColor: "transparent",
+                    border: "1px solid var(--bg-border)",
+                    borderRadius: "4px",
+                    padding: "0.6rem 1.2rem",
+                    cursor: "pointer",
+                    transition: "border-color 0.2s, color 0.2s",
+                  }}
+                  onMouseEnter={(e) => {
+                    e.currentTarget.style.borderColor = "var(--accent)";
+                    e.currentTarget.style.color = "var(--accent)";
+                  }}
+                  onMouseLeave={(e) => {
+                    e.currentTarget.style.borderColor = "var(--bg-border)";
+                    e.currentTarget.style.color = "var(--text)";
+                  }}
+                >
+                  {t.contact.sentAnother}
+                </button>
+              </div>
             </div>
           ) : (
             <form onSubmit={handleSubmit} style={{ display: "flex", flexDirection: "column", gap: "1.25rem" }}>

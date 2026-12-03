@@ -4,10 +4,11 @@ import { useCallback, useRef, useState } from "react";
 import Image from "next/image";
 import gsap from "gsap";
 import { useGSAP } from "@gsap/react";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useLanguage } from "../context/LanguageContext";
 import HiringModal from "./HiringModal";
 
-gsap.registerPlugin(useGSAP);
+gsap.registerPlugin(useGSAP, ScrollTrigger);
 
 interface HeroPortrait {
   src: string;
@@ -64,6 +65,9 @@ export default function HeroSection() {
   const imgRefs = useRef<(HTMLImageElement | null)[]>([]);
   const noiseCanvasRef = useRef<HTMLCanvasElement>(null);
   const scanlineRef = useRef<HTMLDivElement>(null);
+  const firstDecodeRef = useRef<HTMLSpanElement>(null);
+  const lastDecodeRef = useRef<HTMLSpanElement>(null);
+  const triggerDecodeRef = useRef<(() => void) | null>(null);
 
   useGSAP(
     () => {
@@ -79,11 +83,73 @@ export default function HeroSection() {
         gsap.set(scanlineRef.current, { opacity: 0, y: 0 });
       }
 
+      const reducedMotion = window.matchMedia(
+        "(prefers-reduced-motion: reduce)",
+      ).matches;
+
+      const GLYPHS = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789/<>[]#@*+";
+      let decodeTween: gsap.core.Tween | null = null;
+
+      const renderDecoded = (
+        el: HTMLSpanElement | null,
+        target: string,
+        progress: number,
+        isGradient: boolean,
+      ) => {
+        if (!el) return;
+        const len = target.length;
+        const frag = document.createDocumentFragment();
+        for (let i = 0; i < len; i++) {
+          const span = document.createElement("span");
+          const revealAt = ((i + 1) / len) * 0.78;
+          if (progress >= revealAt) {
+            span.textContent = target[i];
+            if (isGradient) {
+              span.className = "accent-gradient-text";
+            }
+          } else {
+            const glyph = GLYPHS[Math.floor(Math.random() * GLYPHS.length)];
+            span.textContent = glyph;
+            span.style.color = "#93c5fd";
+            span.style.webkitTextFillColor = "#93c5fd";
+            span.style.textShadow = "0 0 14px rgba(59, 130, 246, 0.7)";
+          }
+          frag.appendChild(span);
+        }
+        el.replaceChildren(frag);
+      };
+
+      const runTextDecode = () => {
+        if (reducedMotion) return;
+        if (decodeTween && decodeTween.isActive()) return;
+        const state = { p: 0 };
+        let lastFrame = 0;
+        decodeTween = gsap.to(state, {
+          p: 1,
+          duration: 1.15,
+          ease: "power2.out",
+          onUpdate: () => {
+            const now = performance.now();
+            if (state.p < 1 && now - lastFrame < 38) return;
+            lastFrame = now;
+            renderDecoded(firstDecodeRef.current, "Joji", state.p, false);
+            renderDecoded(lastDecodeRef.current, "Ariki", Math.max(0, (state.p - 0.12) / 0.88), true);
+          },
+          onComplete: () => {
+            renderDecoded(firstDecodeRef.current, "Joji", 1, false);
+            renderDecoded(lastDecodeRef.current, "Ariki", 1, true);
+          },
+        });
+      };
+
+      triggerDecodeRef.current = runTextDecode;
+
       const tl = gsap.timeline({ defaults: { ease: "power4.out" } });
 
       tl.from(".hero-badge", { opacity: 0, y: 18, duration: 0.65 })
-        .from(".hero-name", { opacity: 0, y: 50, duration: 0.9 }, "-=0.45")
-        .from(".hero-title", { opacity: 0, y: 32, duration: 0.7 }, "-=0.6")
+        .from(".hero-headline-lead", { opacity: 0, y: 34, duration: 0.75 }, "-=0.45")
+        .from(".hero-name-line", { opacity: 0, y: 44, stagger: 0.12, duration: 0.85 }, "-=0.45")
+        .call(runTextDecode, undefined, "-=0.75")
         .from(".hero-desc", { opacity: 0, y: 24, duration: 0.65 }, "-=0.5")
         .from(
           ".hero-cta",
@@ -101,9 +167,28 @@ export default function HeroSection() {
           0.15,
         );
 
-      const reducedMotion = window.matchMedia(
-        "(prefers-reduced-motion: reduce)",
-      ).matches;
+      if (!reducedMotion && containerRef.current) {
+        gsap
+          .timeline({
+            scrollTrigger: {
+              trigger: containerRef.current,
+              start: "top top",
+              end: "bottom top",
+              scrub: 0.6,
+            },
+          })
+          .to(
+            ".hero-name-scroll-first",
+            { xPercent: 8, y: -26, opacity: 0.35, ease: "none" },
+            0,
+          )
+          .to(
+            ".hero-name-scroll-last",
+            { xPercent: -6, y: -48, opacity: 0.25, ease: "none" },
+            0,
+          );
+      }
+
       if (reducedMotion || !stageRef.current || !noiseCanvasRef.current) return;
 
       const canvas = noiseCanvasRef.current;
@@ -394,6 +479,7 @@ export default function HeroSection() {
         observer.disconnect();
         nextTimer?.kill();
         swapTl?.kill();
+        decodeTween?.kill();
       };
     },
     { scope: containerRef },
@@ -465,51 +551,94 @@ export default function HeroSection() {
         </span>
       </div>
 
-      {/* Main heading */}
+      {/* Main unified heading ending with animated name */}
       <h1
         className="hero-name"
+        aria-label={`${t.hero.rolePrefix}${t.hero.roleItalic}${t.hero.roleSuffix} Joji Ariki`}
+        onMouseEnter={() => triggerDecodeRef.current?.()}
         style={{
           fontFamily: "var(--font-display)",
-          fontSize: "clamp(3rem, 10vw, 8rem)",
           fontWeight: 700,
-          lineHeight: 0.95,
-          letterSpacing: "-0.02em",
           color: "var(--text)",
           textTransform: "uppercase",
-          marginBottom: "1.5rem",
+          maxWidth: "700px",
+          marginBottom: "1.6rem",
+          cursor: "default",
         }}
       >
-        Joji
-        <br />
-        <span className="accent-gradient-text">Ariki</span>
-      </h1>
-
-      {/* Role / title */}
-      <p
-        className="hero-title"
-        style={{
-          fontFamily: "var(--font-body)",
-          fontSize: "clamp(1rem, 2.5vw, 1.35rem)",
-          color: "var(--text-muted)",
-          letterSpacing: "0.04em",
-          marginBottom: "1.25rem",
-          maxWidth: "600px",
-        }}
-      >
-        {t.hero.rolePrefix}
         <span
+          className="hero-headline-lead"
           style={{
-            fontFamily: "var(--font-italic)",
-            fontStyle: "italic",
-            fontWeight: 700,
-            fontSize: "1.08em",
-            color: "var(--accent-light)",
+            display: "block",
+            fontSize: "clamp(1.65rem, 3.6vw, 3.05rem)",
+            lineHeight: 1.08,
+            letterSpacing: "-0.02em",
+            marginBottom: "0.75rem",
           }}
         >
-          {t.hero.roleItalic}
+          {t.hero.rolePrefix}
+          <span
+            style={{
+              fontFamily: "var(--font-italic)",
+              fontStyle: "italic",
+              color: "var(--accent-light)",
+            }}
+          >
+            {t.hero.roleItalic}
+          </span>
+          {t.hero.roleSuffix}
         </span>
-        {t.hero.roleSuffix}
-      </p>
+
+        <span
+          style={{
+            display: "block",
+            fontSize: "clamp(2.85rem, 7.6vw, 6.25rem)",
+            lineHeight: 0.94,
+            letterSpacing: "-0.025em",
+          }}
+        >
+          <span
+            className="hero-name-scroll-first"
+            style={{ display: "inline-block", willChange: "transform, opacity" }}
+          >
+            <span
+              className="hero-name-line"
+              style={{ position: "relative", display: "inline-block" }}
+            >
+              <span aria-hidden="true" style={{ visibility: "hidden" }}>
+                Joji
+              </span>
+              <span
+                ref={firstDecodeRef}
+                aria-hidden="true"
+                style={{ position: "absolute", inset: 0, whiteSpace: "nowrap" }}
+              >
+                Joji
+              </span>
+            </span>
+          </span>{" "}
+          <span
+            className="hero-name-scroll-last"
+            style={{ display: "inline-block", willChange: "transform, opacity" }}
+          >
+            <span
+              className="hero-name-line"
+              style={{ position: "relative", display: "inline-block" }}
+            >
+              <span aria-hidden="true" style={{ visibility: "hidden" }}>
+                Ariki
+              </span>
+              <span
+                ref={lastDecodeRef}
+                aria-hidden="true"
+                style={{ position: "absolute", inset: 0, whiteSpace: "nowrap" }}
+              >
+                <span className="accent-gradient-text">Ariki</span>
+              </span>
+            </span>
+          </span>
+        </span>
+      </h1>
 
       {/* Description */}
       <p

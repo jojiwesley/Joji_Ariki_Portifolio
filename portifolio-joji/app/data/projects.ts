@@ -28,6 +28,7 @@ export interface ProjectItem {
  * - Para remover um projeto em que você não participou, basta apagar ou comentar o item abaixo
  *   (a numeração `01 / 09` se ajusta automaticamente e a tipagem continua válida).
  * - Para alternar a atuação exibida no card, altere `role` entre "fullstack" e "frontend".
+ * - Preencha `href` com a URL em produção para ativar o botão de acesso nos cards de `/projects` e na home.
  */
 export const PROJECTS: ProjectItem[] = [
   {
@@ -39,6 +40,7 @@ export const PROJECTS: ProjectItem[] = [
     accent: "#3b82f6",
     imagePosition: "50% 44%",
     tech: ["C# / .NET", "ABP Framework", "Blazor", "MudBlazor", "DDD"],
+    href: "https://programasuperar.bayer.com.br/",
   },
   {
     id: "alexa",
@@ -49,6 +51,7 @@ export const PROJECTS: ProjectItem[] = [
     accent: "#60a5fa",
     imagePosition: "50% 26%",
     tech: ["Next.js", "TypeScript", "React", "Tailwind CSS", "SEO"],
+    href: "https://www.descubraalexaplus.com.br/",
   },
   {
     id: "wtc",
@@ -59,6 +62,7 @@ export const PROJECTS: ProjectItem[] = [
     accent: "#2563eb",
     imagePosition: "50% 30%",
     tech: ["C# / .NET", "Blazor Web App", "Bootstrap", "Azure DevOps", "Figma"],
+    href: "https://www.wtcrp.com/",
   },
   {
     id: "brahma",
@@ -69,6 +73,7 @@ export const PROJECTS: ProjectItem[] = [
     accent: "#3b82f6",
     imagePosition: "50% 28%",
     tech: ["C# / .NET 8", "Blazor Web App", "Bootstrap", "JavaScript", "Azure DevOps"],
+    href: "",
   },
   {
     id: "spl",
@@ -79,6 +84,7 @@ export const PROJECTS: ProjectItem[] = [
     accent: "#60a5fa",
     imagePosition: "50% 34%",
     tech: ["C# / .NET 10", "Blazor Web App", "Component-Based", "Bootstrap", "JavaScript", "Azure DevOps"],
+    href: "https://www.spl.eng.br/",
   },
   {
     id: "dabi",
@@ -89,6 +95,7 @@ export const PROJECTS: ProjectItem[] = [
     accent: "#2563eb",
     imagePosition: "50% 32%",
     tech: ["C#", "ASP.NET Core MVC", "Bootstrap", "JavaScript", "Azure DevOps", "Figma"],
+    href: "https://www.dabibusinesspark.com.br/",
   },
   {
     id: "terrasaltas",
@@ -99,6 +106,7 @@ export const PROJECTS: ProjectItem[] = [
     accent: "#3b82f6",
     imagePosition: "50% 34%",
     tech: ["C#", "ASP.NET Core MVC", "JavaScript", "Bootstrap", "Azure DevOps", "Figma"],
+    href: "https://vinicolaterrasaltas.com.br/",
   },
   {
     id: "kipapp",
@@ -109,6 +117,7 @@ export const PROJECTS: ProjectItem[] = [
     accent: "#60a5fa",
     imagePosition: "50% 42%",
     tech: ["Figma", "UX/UI", "Design System", "UI Prototyping", "ClickUp"],
+    href: "https://vinicolaterrasaltas.com.br/",
   },
   {
     id: "srmenu",
@@ -119,5 +128,6 @@ export const PROJECTS: ProjectItem[] = [
     accent: "#2563eb",
     imagePosition: "50% 34%",
     tech: ["Figma", "UX/UI", "Design System", "UI Prototyping", "ClickUp"],
+    href: "https://senhormenu.com.br/",
   },
 ];

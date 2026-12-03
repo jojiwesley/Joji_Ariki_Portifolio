@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useRef, useState } from "react";
 import Image from "next/image";
 import gsap from "gsap";
 import { useGSAP } from "@gsap/react";
@@ -8,6 +8,7 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useLanguage } from "../context/LanguageContext";
 import { PROJECTS } from "../data/projects";
 import AboutSection from "./AboutSection";
+import TechIconList from "./TechIconList";
 import { SHOW_PROJECTS } from "../config/features";
 
 gsap.registerPlugin(useGSAP, ScrollTrigger);
@@ -99,7 +100,6 @@ export default function ProjectsSection() {
   const lastActiveIdxRef = useRef(0);
 
   const [activeCaseIdx, setActiveCaseIdx] = useState(0);
-  const [lightboxIdx, setLightboxIdx] = useState<number | null>(null);
 
   const jumpToCase = useCallback((idx: number) => {
     const st = scrollTriggerRef.current;
@@ -111,25 +111,6 @@ export default function ProjectsSection() {
     const targetY = st.start + (st.end - st.start) * targetProgress;
     window.scrollTo({ top: targetY, behavior: "smooth" });
   }, []);
-
-  useEffect(() => {
-    if (lightboxIdx === null) return;
-    const onKeyDown = (e: KeyboardEvent) => {
-      if (e.key === "Escape") {
-        setLightboxIdx(null);
-      } else if (e.key === "ArrowLeft") {
-        setLightboxIdx((prev) =>
-          prev === null ? null : (prev - 1 + PROJECTS.length) % PROJECTS.length,
-        );
-      } else if (e.key === "ArrowRight") {
-        setLightboxIdx((prev) =>
-          prev === null ? null : (prev + 1) % PROJECTS.length,
-        );
-      }
-    };
-    window.addEventListener("keydown", onKeyDown);
-    return () => window.removeEventListener("keydown", onKeyDown);
-  }, [lightboxIdx]);
 
   useGSAP(
     () => {
@@ -474,9 +455,6 @@ export default function ProjectsSection() {
     { scope: sectionRef },
   );
 
-  const activeLightbox = lightboxIdx !== null ? PROJECTS[lightboxIdx] : null;
-  const activeLightboxItem = activeLightbox ? t.projects.items[activeLightbox.id] : null;
-
   return (
     <>
       <section
@@ -538,19 +516,6 @@ export default function ProjectsSection() {
 
                     {/* Seamless atmospheric scrim ensuring high text contrast */}
                     <div aria-hidden="true" className="project-scrim" />
-
-                    {/* Clickable hotspot over right-side showcase to open full preview */}
-                    <button
-                      type="button"
-                      className="project-stage-trigger"
-                      onClick={() => setLightboxIdx(idx)}
-                      aria-label={`${t.projects.inspectCase}: ${item.title}`}
-                    >
-                      <span className="project-stage-pill">
-                        {t.projects.inspectCase}
-                        <span aria-hidden="true">↗</span>
-                      </span>
-                    </button>
 
                     {/* Editorial container */}
                     <div className="project-slide-inner">
@@ -649,52 +614,32 @@ export default function ProjectsSection() {
                         <p className="project-description">{item.description}</p>
 
                         {/* Tech stack */}
-                        <div
-                          style={{
-                            display: "flex",
-                            flexWrap: "wrap",
-                            gap: "0.4rem",
-                            marginTop: "0.15rem",
-                          }}
-                        >
-                          {p.tech.map((techName) => (
-                            <span key={techName} className="project-tech-pill">
-                              {techName}
-                            </span>
-                          ))}
+                        <div style={{ marginTop: "0.2rem" }}>
+                          <TechIconList techs={p.tech} size="md" />
                         </div>
 
-                        {/* Action buttons */}
-                        <div
-                          style={{
-                            display: "flex",
-                            flexWrap: "wrap",
-                            alignItems: "center",
-                            gap: "0.75rem",
-                            marginTop: "0.35rem",
-                          }}
-                        >
-                          <button
-                            type="button"
-                            onClick={() => setLightboxIdx(idx)}
-                            className="project-inspect-btn"
+                        {/* Action button */}
+                        {p.href && p.href !== "#" && (
+                          <div
+                            style={{
+                              display: "flex",
+                              flexWrap: "wrap",
+                              alignItems: "center",
+                              gap: "0.75rem",
+                              marginTop: "0.35rem",
+                            }}
                           >
-                            <span>{t.projects.inspectCase}</span>
-                            <span aria-hidden="true">↗</span>
-                          </button>
-
-                          {p.href && p.href !== "#" && (
                             <a
                               href={p.href}
                               target="_blank"
                               rel="noopener noreferrer"
-                              className="project-link-btn"
+                              className="accent-gradient-btn project-link-btn"
                             >
-                              {t.projects.viewProject}
-                              <span aria-hidden="true">→</span>
+                              <span>{t.projects.viewProject}</span>
+                              <span aria-hidden="true">↗</span>
                             </a>
-                          )}
-                        </div>
+                          </div>
+                        )}
                       </div>
                     </div>
                   </article>
@@ -943,7 +888,7 @@ export default function ProjectsSection() {
                     type="button"
                     role="tab"
                     aria-selected={isActive}
-                    aria-label={`${String(idx + 1).padStart(2, "0")} — ${t.projects.items[proj.id].title}`}
+                    aria-label={`${String(idx + 1).padStart(2, "0")}: ${t.projects.items[proj.id].title}`}
                     onClick={() => jumpToCase(idx)}
                     className={`projects-rail-dot ${isActive ? "is-active" : ""}`}
                   />
@@ -1030,45 +975,6 @@ export default function ProjectsSection() {
               rgba(5, 8, 17, 0.26) 100%
             );
           }
-          .project-stage-trigger {
-            position: absolute;
-            top: 88px;
-            right: 0;
-            bottom: 84px;
-            width: 48%;
-            z-index: 2;
-            background: transparent;
-            border: none;
-            cursor: zoom-in;
-            display: flex;
-            align-items: flex-end;
-            justify-content: flex-end;
-            padding: 1.5rem clamp(1.5rem, 4vw, 3.5rem);
-          }
-          .project-stage-pill {
-            display: inline-flex;
-            align-items: center;
-            gap: 0.45rem;
-            padding: 0.45rem 0.95rem;
-            border-radius: 100px;
-            background: rgba(5, 8, 17, 0.80);
-            backdrop-filter: blur(10px);
-            border: 1px solid rgba(255, 255, 255, 0.14);
-            font-family: var(--font-body);
-            font-size: 0.74rem;
-            font-weight: 600;
-            letter-spacing: 0.06em;
-            color: var(--text);
-            opacity: 0;
-            transform: translateY(6px);
-            transition: opacity 0.25s ease, transform 0.25s ease, border-color 0.25s ease;
-          }
-          .project-stage-trigger:hover .project-stage-pill,
-          .project-stage-trigger:focus-visible .project-stage-pill {
-            opacity: 1;
-            transform: translateY(0);
-            border-color: rgba(59, 130, 246, 0.6);
-          }
           .project-slide-inner {
             position: relative;
             z-index: 3;
@@ -1116,56 +1022,16 @@ export default function ProjectsSection() {
             line-height: 1.66;
             max-width: 500px;
           }
-          .project-tech-pill {
-            font-family: var(--font-body);
-            font-size: 0.72rem;
-            color: #d4d4d4;
-            background-color: rgba(11, 17, 32, 0.76);
-            backdrop-filter: blur(8px);
-            border: 1px solid rgba(255, 255, 255, 0.1);
-            padding: 0.26rem 0.68rem;
-            border-radius: 100px;
-            letter-spacing: 0.03em;
-          }
-          .project-inspect-btn {
-            display: inline-flex;
-            align-items: center;
-            gap: 0.45rem;
-            font-family: var(--font-body);
-            font-size: 0.8rem;
-            font-weight: 600;
-            letter-spacing: 0.05em;
-            color: #93c5fd;
-            background: rgba(37, 99, 235, 0.2);
-            border: 1px solid rgba(59, 130, 246, 0.45);
-            padding: 0.55rem 1.05rem;
-            border-radius: 6px;
-            cursor: pointer;
-            transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
-          }
-          .project-inspect-btn:hover {
-            background: rgba(59, 130, 246, 0.28);
-            color: #ffffff;
-            border-color: #60a5fa;
-            transform: translateY(-1px);
-          }
           .project-link-btn {
             display: inline-flex;
             align-items: center;
-            gap: 0.45rem;
+            gap: 0.5rem;
             font-family: var(--font-body);
-            font-size: 0.82rem;
+            font-size: 0.84rem;
             font-weight: 600;
-            color: var(--text);
             letter-spacing: 0.04em;
-            padding: 0.55rem 0.9rem;
+            padding: 0.62rem 1.2rem;
             border-radius: 6px;
-            border: 1px solid rgba(255, 255, 255, 0.14);
-            transition: border-color 0.2s ease, color 0.2s ease;
-          }
-          .project-link-btn:hover {
-            border-color: var(--accent);
-            color: var(--accent);
           }
 
           /* Quick-Jump Rail */
@@ -1297,9 +1163,6 @@ export default function ProjectsSection() {
                 rgba(5, 8, 17, 0.58) 100%
               );
             }
-            .project-stage-trigger {
-              display: none;
-            }
             .project-slide-inner {
               padding: 0 1.25rem 4.75rem;
             }
@@ -1331,205 +1194,6 @@ export default function ProjectsSection() {
           }
         `}</style>
       </section>
-
-      {/* Fullscreen Case Lightbox */}
-      {SHOW_PROJECTS && activeLightbox && activeLightboxItem && lightboxIdx !== null && (
-        <div
-          role="dialog"
-          aria-modal="true"
-          aria-label={activeLightboxItem.title}
-          onClick={() => setLightboxIdx(null)}
-          style={{
-            position: "fixed",
-            inset: 0,
-            zIndex: 200,
-            backgroundColor: "rgba(5, 8, 17, 0.92)",
-            backdropFilter: "blur(14px)",
-            display: "flex",
-            alignItems: "center",
-            justifyContent: "center",
-            padding: "clamp(1rem, 3vw, 2.25rem)",
-          }}
-        >
-          <div
-            onClick={(e) => e.stopPropagation()}
-            style={{
-              width: "100%",
-              maxWidth: "1080px",
-              maxHeight: "92vh",
-              display: "flex",
-              flexDirection: "column",
-              gap: "1rem",
-              backgroundColor: "var(--bg-card)",
-              border: "1px solid var(--bg-border)",
-              borderRadius: "14px",
-              padding: "clamp(1rem, 2.2vw, 1.5rem)",
-              overflowY: "auto",
-            }}
-          >
-            {/* Header */}
-            <div
-              style={{
-                display: "flex",
-                alignItems: "center",
-                justifyContent: "space-between",
-                gap: "1rem",
-                flexWrap: "wrap",
-              }}
-            >
-              <div style={{ display: "flex", alignItems: "center", gap: "0.75rem", flexWrap: "wrap" }}>
-                <span
-                  style={{
-                    fontFamily: "var(--font-body)",
-                    fontSize: "0.75rem",
-                    fontWeight: 600,
-                    color: "var(--accent)",
-                    letterSpacing: "0.12em",
-                  }}
-                >
-                  {String(lightboxIdx + 1).padStart(2, "0")} / {String(PROJECTS.length).padStart(2, "0")}
-                </span>
-                <span
-                  style={{
-                    fontFamily: "var(--font-body)",
-                    fontSize: "0.7rem",
-                    fontWeight: 600,
-                    textTransform: "uppercase",
-                    letterSpacing: "0.08em",
-                    padding: "0.2rem 0.65rem",
-                    borderRadius: "100px",
-                    backgroundColor:
-                      activeLightbox.role === "fullstack"
-                        ? "rgba(59, 130, 246, 0.16)"
-                        : "rgba(147, 197, 253, 0.13)",
-                    color: activeLightbox.role === "fullstack" ? "#60a5fa" : "#93c5fd",
-                    border:
-                      activeLightbox.role === "fullstack"
-                        ? "1px solid rgba(59, 130, 246, 0.45)"
-                        : "1px solid rgba(147, 197, 253, 0.38)",
-                  }}
-                >
-                  {t.projects.roles[activeLightbox.role]}
-                </span>
-                <span
-                  style={{
-                    fontFamily: "var(--font-body)",
-                    fontSize: "0.78rem",
-                    color: "var(--text-muted)",
-                  }}
-                >
-                  {activeLightbox.company} · {activeLightbox.year}
-                </span>
-              </div>
-
-              <button
-                type="button"
-                aria-label={t.projects.closePreview}
-                onClick={() => setLightboxIdx(null)}
-                style={{
-                  width: "34px",
-                  height: "34px",
-                  borderRadius: "8px",
-                  border: "1px solid var(--bg-border)",
-                  background: "rgba(255, 255, 255, 0.04)",
-                  color: "var(--text)",
-                  fontSize: "1.1rem",
-                  cursor: "pointer",
-                  display: "grid",
-                  placeItems: "center",
-                }}
-              >
-                ×
-              </button>
-            </div>
-
-            {/* Full uncropped artwork */}
-            <div
-              style={{
-                position: "relative",
-                width: "100%",
-                height: "clamp(240px, 56vh, 580px)",
-                borderRadius: "10px",
-                overflow: "hidden",
-                backgroundColor: "#050811",
-              }}
-            >
-              <Image
-                src={activeLightbox.image}
-                alt={activeLightboxItem.title}
-                fill
-                sizes="(max-width: 1080px) 94vw, 1020px"
-                style={{ objectFit: "contain" }}
-              />
-            </div>
-
-            {/* Details & prev/next controls */}
-            <div
-              style={{
-                display: "flex",
-                alignItems: "flex-end",
-                justifyContent: "space-between",
-                gap: "1.25rem",
-                flexWrap: "wrap",
-              }}
-            >
-              <div style={{ flex: "1 1 360px", display: "flex", flexDirection: "column", gap: "0.45rem" }}>
-                <h3
-                  style={{
-                    fontFamily: "var(--font-display)",
-                    fontSize: "clamp(1.15rem, 2.2vw, 1.65rem)",
-                    fontWeight: 700,
-                    color: "var(--text)",
-                    textTransform: "uppercase",
-                  }}
-                >
-                  {activeLightboxItem.title}
-                </h3>
-                <p
-                  style={{
-                    fontFamily: "var(--font-body)",
-                    fontSize: "0.9rem",
-                    color: "var(--text-muted)",
-                    lineHeight: 1.6,
-                  }}
-                >
-                  {activeLightboxItem.description}
-                </p>
-                <div style={{ display: "flex", flexWrap: "wrap", gap: "0.35rem", marginTop: "0.25rem" }}>
-                  {activeLightbox.tech.map((techName) => (
-                    <span key={techName} className="project-tech-pill">
-                      {techName}
-                    </span>
-                  ))}
-                </div>
-              </div>
-
-              <div style={{ display: "flex", alignItems: "center", gap: "0.5rem" }}>
-                <button
-                  type="button"
-                  aria-label={t.projects.previousCase}
-                  onClick={() =>
-                    setLightboxIdx((lightboxIdx - 1 + PROJECTS.length) % PROJECTS.length)
-                  }
-                  className="projects-rail-arrow"
-                  style={{ width: "38px", height: "38px" }}
-                >
-                  ←
-                </button>
-                <button
-                  type="button"
-                  aria-label={t.projects.nextCase}
-                  onClick={() => setLightboxIdx((lightboxIdx + 1) % PROJECTS.length)}
-                  className="projects-rail-arrow"
-                  style={{ width: "38px", height: "38px" }}
-                >
-                  →
-                </button>
-              </div>
-            </div>
-          </div>
-        </div>
-      )}
     </>
   );
 }
