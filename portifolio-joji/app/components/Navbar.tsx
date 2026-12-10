@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import Image from "next/image";
+import BrandLogo from "./BrandLogo";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import gsap from "gsap";
@@ -132,12 +132,8 @@ export default function Navbar() {
             textTransform: "uppercase",
           }}
         >
-          <Image
-            src="/images/logo-joji.png"
-            alt="Joji Ariki"
-            width={203}
-            height={330}
-            priority
+          <BrandLogo
+            preload
             style={{ height: "50px", width: "auto", objectFit: "contain", marginLeft: "25px" }}
           />
 

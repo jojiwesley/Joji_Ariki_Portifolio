@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { createPortal } from "react-dom";
-import Image from "next/image";
+import BrandLogo from "./BrandLogo";
 import { useLanguage } from "../context/LanguageContext";
 
 interface HiringModalProps {
@@ -107,11 +107,7 @@ export default function HiringModal({ open, onClose }: HiringModalProps) {
                 flexShrink: 0,
               }}
             >
-              <Image
-                src="/images/logo-joji.png"
-                alt="Joji Ariki"
-                width={203}
-                height={330}
+              <BrandLogo
                 style={{ height: "26px", width: "auto", objectFit: "contain" }}
               />
             </div>

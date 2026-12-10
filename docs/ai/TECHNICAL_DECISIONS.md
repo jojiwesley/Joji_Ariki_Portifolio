@@ -24,3 +24,8 @@
 - **Decision**: Store `git-tracked`, Obsidian-compatible memory docs in `docs/ai/` and the router `AGENTS.md` at the repository root, while preserving `portifolio-joji/AGENTS.md`.
 - **Reason**: Keeps AI navigation docs outside Next.js ESLint/TypeScript scan roots and preserves `@AGENTS.md` import compatibility in `portifolio-joji/CLAUDE.md`.
 - **Impact**: Future sessions load `docs/ai/PROJECT_OVERVIEW.md` and `docs/ai/SYSTEM_INDEX.md` first instead of scanning `portifolio-joji/`.
+
+## ADR-006: Immutable Image & Public Asset Caching Policies
+- **Decision**: Configure AVIF/WebP image optimization (`formats: ["image/avif", "image/webp"]`), 1-year `minimumCacheTTL` (`31536000`), tightened `deviceSizes`/`imageSizes`/`qualities`, and explicit `Cache-Control` headers for `/images/*`, `/resume*.pdf`, and `/llms.txt` in `portifolio-joji/next.config.ts`; convert UI images (hero portraits, project cases, and `BrandLogo`) to static imports; preload only the primary hero portrait (`idx === 0`) with explicit `sizes`.
+- **Reason**: Reduces Vercel Fast Data Transfer by eliminating short 4-hour `/_next/image` revalidations, `max-age=0` `/public` responses, oversized responsive breakpoints, and redundant preloads.
+- **Impact**: UI images resolve to content-hashed `/_next/static/media/*` assets cached `immutable` for 1 year, while `public/` assets (`logo-joji-og.png`, PDFs, `llms.txt`) retain explicit `s-maxage` and `stale-while-revalidate` headers.

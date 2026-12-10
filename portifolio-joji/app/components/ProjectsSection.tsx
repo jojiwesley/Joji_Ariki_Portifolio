@@ -2,6 +2,7 @@
 
 import { useCallback, useRef, useState } from "react";
 import Image from "next/image";
+import BrandLogo from "./BrandLogo";
 import gsap from "gsap";
 import { useGSAP } from "@gsap/react";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
@@ -505,6 +506,7 @@ export default function ProjectsSection() {
                         src={p.image}
                         alt={item.title}
                         fill
+                        placeholder="blur"
                         sizes="(max-width: 900px) 100vw, 72vw"
                         className="project-bleed-img"
                         style={{
@@ -843,11 +845,7 @@ export default function ProjectsSection() {
                     letterSpacing: "0.05em",
                   }}
                 >
-                  <Image
-                    src="/images/logo-joji.png"
-                    alt="Joji Ariki"
-                    width={203}
-                    height={330}
+                  <BrandLogo
                     style={{ height: "18px", width: "auto", opacity: 0.85, objectFit: "contain" }}
                   />
                   <span>{t.projects.contactOverlay.copyright}</span>

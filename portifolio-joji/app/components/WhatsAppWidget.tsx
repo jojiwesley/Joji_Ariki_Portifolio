@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import Image from "next/image";
+import BrandLogo from "./BrandLogo";
 import { useLanguage } from "../context/LanguageContext";
 
 const WHATSAPP_NUMBER = "5516988347995";
@@ -60,11 +60,7 @@ export default function WhatsAppWidget() {
           <div className="wa-chat-header">
             <div style={{ display: "flex", alignItems: "center", gap: "0.75rem" }}>
               <div className="wa-avatar">
-                <Image
-                  src="/images/logo-joji.png"
-                  alt="Joji Ariki"
-                  width={203}
-                  height={330}
+                <BrandLogo
                   style={{ height: "22px", width: "auto", objectFit: "contain" }}
                 />
                 <span className="wa-online-dot" aria-hidden="true" />

@@ -1,3 +1,14 @@
+import type { StaticImageData } from "next/image";
+import amazonAlexaCase from "@/public/images/cases/amazon-alexa-case.jpg";
+import bayerCase from "@/public/images/cases/bayer-case.jpg";
+import brahmaCase from "@/public/images/cases/brahma-case.jpg";
+import dabiCase from "@/public/images/cases/dabi-case.jpg";
+import kipappCase from "@/public/images/cases/kipapp-case.jpg";
+import splCase from "@/public/images/cases/spl-case.jpg";
+import srMenuCase from "@/public/images/cases/sr-menu-case.jpg";
+import terrasAltasCase from "@/public/images/cases/terras-altas-case.jpg";
+import wtcrpCase from "@/public/images/cases/wtcrp-case.jpg";
+
 export type ProjectId =
   | "bayer"
   | "alexa"
@@ -16,7 +27,7 @@ export interface ProjectItem {
   company: string;
   year: string;
   role: ProjectRole;
-  image: string;
+  image: StaticImageData;
   accent: string;
   imagePosition?: string;
   tech: string[];
@@ -36,7 +47,7 @@ export const PROJECTS: ProjectItem[] = [
     company: "BP One Group",
     year: "2024",
     role: "fullstack",
-    image: "/images/cases/bayer-case.jpg",
+    image: bayerCase,
     accent: "#3b82f6",
     imagePosition: "50% 44%",
     tech: ["C# / .NET", "ABP Framework", "Blazor", "MudBlazor", "DDD"],
@@ -47,7 +58,7 @@ export const PROJECTS: ProjectItem[] = [
     company: "BP One Group",
     year: "2024",
     role: "frontend",
-    image: "/images/cases/amazon-alexa-case.jpg",
+    image: amazonAlexaCase,
     accent: "#60a5fa",
     imagePosition: "50% 26%",
     tech: ["Next.js", "TypeScript", "React", "Tailwind CSS", "SEO"],
@@ -58,7 +69,7 @@ export const PROJECTS: ProjectItem[] = [
     company: "Nova Singular",
     year: "2024",
     role: "fullstack",
-    image: "/images/cases/wtcrp-case.jpg",
+    image: wtcrpCase,
     accent: "#2563eb",
     imagePosition: "50% 30%",
     tech: ["C# / .NET", "Blazor Web App", "Bootstrap", "Azure DevOps", "Figma"],
@@ -69,7 +80,7 @@ export const PROJECTS: ProjectItem[] = [
     company: "Nova Singular",
     year: "2024",
     role: "frontend",
-    image: "/images/cases/brahma-case.jpg",
+    image: brahmaCase,
     accent: "#3b82f6",
     imagePosition: "50% 28%",
     tech: ["C# / .NET 8", "Blazor Web App", "Bootstrap", "JavaScript", "Azure DevOps"],
@@ -80,7 +91,7 @@ export const PROJECTS: ProjectItem[] = [
     company: "Nova Singular",
     year: "2024",
     role: "fullstack",
-    image: "/images/cases/spl-case.jpg",
+    image: splCase,
     accent: "#60a5fa",
     imagePosition: "50% 34%",
     tech: ["C# / .NET 10", "Blazor Web App", "Component-Based", "Bootstrap", "JavaScript", "Azure DevOps"],
@@ -91,7 +102,7 @@ export const PROJECTS: ProjectItem[] = [
     company: "Nova Singular",
     year: "2024",
     role: "fullstack",
-    image: "/images/cases/dabi-case.jpg",
+    image: dabiCase,
     accent: "#2563eb",
     imagePosition: "50% 32%",
     tech: ["C#", "ASP.NET Core MVC", "Bootstrap", "JavaScript", "Azure DevOps", "Figma"],
@@ -102,7 +113,7 @@ export const PROJECTS: ProjectItem[] = [
     company: "Nova Singular",
     year: "2023",
     role: "fullstack",
-    image: "/images/cases/terras-altas-case.jpg",
+    image: terrasAltasCase,
     accent: "#3b82f6",
     imagePosition: "50% 34%",
     tech: ["C#", "ASP.NET Core MVC", "JavaScript", "Bootstrap", "Azure DevOps", "Figma"],
@@ -113,7 +124,7 @@ export const PROJECTS: ProjectItem[] = [
     company: "Nova Singular",
     year: "2023",
     role: "frontend",
-    image: "/images/cases/kipapp-case.jpg",
+    image: kipappCase,
     accent: "#60a5fa",
     imagePosition: "50% 42%",
     tech: ["Figma", "UX/UI", "Design System", "UI Prototyping", "ClickUp"],
@@ -124,7 +135,7 @@ export const PROJECTS: ProjectItem[] = [
     company: "Nova Singular",
     year: "2023",
     role: "frontend",
-    image: "/images/cases/sr-menu-case.jpg",
+    image: srMenuCase,
     accent: "#2563eb",
     imagePosition: "50% 34%",
     tech: ["Figma", "UX/UI", "Design System", "UI Prototyping", "ClickUp"],

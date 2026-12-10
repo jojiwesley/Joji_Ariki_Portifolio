@@ -2,6 +2,7 @@
 
 import { Suspense, useMemo, useRef, useState } from "react";
 import Image from "next/image";
+import BrandLogo from "./BrandLogo";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import gsap from "gsap";
@@ -239,6 +240,7 @@ export default function ProjectsCatalogContent() {
                   src={project.image}
                   alt={item.title}
                   fill
+                  placeholder="blur"
                   sizes="(max-width: 680px) 100vw, (max-width: 1080px) 50vw, 33vw"
                   className="pc-card-img"
                   style={{
@@ -404,11 +406,7 @@ export default function ProjectsCatalogContent() {
               letterSpacing: "0.05em",
             }}
           >
-            <Image
-              src="/images/logo-joji.png"
-              alt="Joji Ariki"
-              width={203}
-              height={330}
+            <BrandLogo
               style={{ height: "18px", width: "auto", opacity: 0.85, objectFit: "contain" }}
             />
             <span>{t.contact.copyright}</span>

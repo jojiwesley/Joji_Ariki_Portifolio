@@ -1,19 +1,20 @@
 "use client";
 
 import { useCallback, useRef, useState } from "react";
-import Image from "next/image";
+import Image, { type StaticImageData } from "next/image";
 import gsap from "gsap";
 import { useGSAP } from "@gsap/react";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useLanguage } from "../context/LanguageContext";
 import HiringModal from "./HiringModal";
+import heroPortrait1 from "@/public/images/joji-hero-portrait.png";
+import heroPortrait2 from "@/public/images/joji-hero-portrait-2.png";
+import heroPortrait3 from "@/public/images/joji-hero-portrait-3.png";
 
 gsap.registerPlugin(useGSAP, ScrollTrigger);
 
 interface HeroPortrait {
-  src: string;
-  width: number;
-  height: number;
+  image: StaticImageData;
   offsetX: number;
   offsetY: number;
   scale: number;
@@ -21,25 +22,19 @@ interface HeroPortrait {
 
 const heroPortraits: HeroPortrait[] = [
   {
-    src: "/images/joji-hero-portrait.png",
-    width: 655,
-    height: 590,
+    image: heroPortrait1,
     offsetX: 7.8,
     offsetY: 0,
     scale: 1,
   },
   {
-    src: "/images/joji-hero-portrait-2.png",
-    width: 685,
-    height: 617,
+    image: heroPortrait2,
     offsetX: 0,
     offsetY: 4.0,
     scale: 1.03,
   },
   {
-    src: "/images/joji-hero-portrait-3.png",
-    width: 896,
-    height: 833,
+    image: heroPortrait3,
     offsetX: 0.2,
     offsetY: 4.2,
     scale: 1.04,
@@ -222,9 +217,9 @@ export default function HeroSection() {
         const p = heroPortraits[idx];
         if (!img || !img.complete || img.naturalWidth === 0) return false;
 
-        const fitScale = Math.min(STATIC_W / p.width, STATIC_H / p.height);
-        const drawW = p.width * fitScale;
-        const drawH = p.height * fitScale;
+        const fitScale = Math.min(STATIC_W / p.image.width, STATIC_H / p.image.height);
+        const drawW = p.image.width * fitScale;
+        const drawH = p.image.height * fitScale;
         const baseX = (STATIC_W - drawW) / 2;
         const baseY = STATIC_H - drawH;
 
@@ -774,7 +769,7 @@ export default function HeroSection() {
         >
           {heroPortraits.map((portrait, idx) => (
             <div
-              key={portrait.src}
+              key={portrait.image.src}
               ref={(el) => {
                 layerRefs.current[idx] = el;
               }}
@@ -790,11 +785,11 @@ export default function HeroSection() {
                 ref={(el) => {
                   imgRefs.current[idx] = el;
                 }}
-                src={portrait.src}
+                src={portrait.image}
                 alt="Joji Ariki"
-                width={portrait.width}
-                height={portrait.height}
-                preload={true}
+                sizes="(max-width: 900px) 92vw, 48vw"
+                preload={idx === 0}
+                loading={idx === 0 ? undefined : "lazy"}
                 style={{
                   position: "absolute",
                   inset: 0,
